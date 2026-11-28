@@ -7,9 +7,7 @@
     block(below: 0.55em, text(size: 24pt, smallcaps(person.name)))
     block(below: 0.55em, text(size: 11pt, person.headline))
     set text(size: 9pt)
-    contacts(person)
-      .map(c => box(if c.url == none { c.text } else { link(c.url, c.text) }))
-      .join(h(0.45em) + [|] + h(0.45em))
+    contact-grid(person, gap: 0.25em, align: left)
   })
   block(above: 0.9em, par(justify: true, person.summary))
 }

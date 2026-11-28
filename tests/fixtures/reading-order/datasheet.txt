@@ -1,7 +1,8 @@
 Ada Example Software Engineer
-Location Springfield, Exampleland Nationality Examplish
-Website example.com GitHub github.com/ada-example
-Email ada@example.com Phone +34 600 00 00 00
+Springfield, Exampleland Examplish
+example.com github.com/ada-example
+example.social/@ada ada@example.com
++34 600 00 00 00
 Fixture summary with an apostrophe’s worth of text.
 1 Skills
 Systems Rust (tokio, no_std), Alpha-only skill

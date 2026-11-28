@@ -23,18 +23,7 @@
 #let header(person) = {
   block(below: 0.5em, text(font: semibold, size: 19pt, person.name))
   block(below: 1em, note(person.headline))
-  // Each label shares a cell with its value, padded to 13 characters, so
-  // that extraction keeps them together.
-  let width = 13
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 2em,
-    row-gutter: 0.5em,
-    ..contacts(person).map(c => par(hanging-indent: width * 0.6em, {
-      box(width: width * 0.6em, text(fill: key, c.label))
-      if c.url == none { c.value } else { link(c.url, c.value) }
-    })),
-  )
+  contact-grid(person, columns: 2, fill: key, gap: 0.5em)
   block(above: 1.3em, person.summary)
 }
 

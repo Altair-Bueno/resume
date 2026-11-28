@@ -1,16 +1,11 @@
 Ada Example
 Software Engineer
-Location
 Springfield, Exampleland
-Nationality
 Examplish
-Website
 example.com
-GitHub
 github.com/ada-example
-Email
+example.social/@ada
 ada@example.com
-Phone
 +34 600 00 00 00
 Skills
 Systems

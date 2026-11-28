@@ -12,9 +12,7 @@
   block(below: 0.9em, text(
     size: 9pt,
     fill: muted,
-    contacts(person)
-      .map(c => box(if c.url == none { c.text } else { link(c.url, c.text) }))
-      .join(separator),
+    contact-grid(person, fill: accent),
   ))
   line(length: 100%, stroke: 1.5pt + accent)
   block(above: 0.9em, par(person.summary))

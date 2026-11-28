@@ -1,8 +1,9 @@
 Ada Example Software Engineer
 Fixture summary with an apostrophe’s worth of text. Springfield, Exampleland
-Nationality: Examplish
+Examplish
 example.com
 github.com/ada-example
+example.social/@ada
 ada@example.com
 +34 600 00 00 00
 Skills

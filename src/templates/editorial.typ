@@ -32,16 +32,24 @@
   row(
     above: 0pt,
     text(size: 11.5pt, par(leading: 0.58em, person.summary)),
-    meta: lines(
-      ..contacts(person).map(c => if c.url == none { c.text } else {
-        link(c.url, c.value)
-      }),
+    meta: grid(
+      columns: (1.3em, 1fr),
+      row-gutter: 0.45em,
+      ..contacts(person)
+        .map(c => (icon(c, fill: grey, height: 1em), linked(c)))
+        .flatten(),
     ),
   )
 }
 
+/// A heavy rule across the page, margin included, opens each section, so
+/// sections can be counted at a glance without coloured or boxed headings.
 #let section(title, body) = {
-  block(above: 1.7em, below: 0.2em, sticky: true, text(size: 15pt, title))
+  block(above: 1.6em, below: 0.35em, sticky: true, {
+    line(length: 100%, stroke: 2.5pt)
+    v(0.35em)
+    text(size: 15pt, title)
+  })
   body
 }
 
@@ -108,7 +116,7 @@
 /// Editorial: Libertinus Serif in black only, a large name, the summary as a
 /// lede and dates, places and links in a right margin column.
 #let render(data) = {
-  set page(paper: "a4", margin: (left: 2cm, right: 1.2cm, y: 1.7cm))
+  set page(paper: "a4", margin: (left: 2cm, right: 1.2cm, y: 1.4cm))
   set text(
     font: "Libertinus Serif",
     size: 10pt,

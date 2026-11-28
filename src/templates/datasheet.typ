@@ -22,26 +22,29 @@
       )
     },
   )
-  let items = contacts(person)
-  let pairs = items.map(c => (
-    text(font: semibold, c.label),
-    if c.url == none { c.value } else { link(c.url, c.value) },
-  ))
-  if calc.odd(pairs.len()) { pairs.push(([], [])) }
-  table(
-    columns: (auto, 1.4fr, auto, 1fr),
-    stroke: 0.5pt + rule,
-    fill: (x, _) => if calc.even(x) { cell },
-    inset: (x: 5pt, y: 4pt),
-    ..pairs.flatten(),
+  block(
+    width: 100%,
+    fill: cell,
+    stroke: (x: 0.5pt + rule, bottom: 0.5pt + rule),
+    inset: (x: 10pt, y: 6pt),
+    contact-grid(person, columns: 2, fill: slate),
   )
   block(above: 1em, par(justify: true, person.summary))
 }
 
+/// The section number in a solid badge, as datasheets number their
+/// sections, over a full-width rule.
 #let section(number, title, body) = {
   block(above: 1.5em, below: 0.8em, sticky: true, {
-    text(font: semibold, size: 11.5pt, fill: slate)[#number#h(0.9em)#title]
-    v(0.35em, weak: true)
+    box(
+      fill: slate,
+      inset: (x: 0.45em),
+      outset: (y: 0.3em),
+      text(font: semibold, size: 11.5pt, fill: white, number),
+    )
+    h(0.6em)
+    text(font: semibold, size: 11.5pt, fill: slate, title)
+    v(0.45em, weak: true)
     line(length: 100%, stroke: 1pt + slate)
   })
   body

@@ -1,7 +1,8 @@
 Ada Example
 SoftwareEngineer
-Springfield,Exampleland / Nationality:Examplish / example.com / github.com/ada-example / ada@example.com /
-+34 600000000
+Springfield,Exampleland Examplish example.com
+github.com/ada-example example.social/@ada ada@example.com
++34600 000000
 Fixturesummary with an apostrophe’s worth oftext.
 Skills Systems Rust(tokio, no_std), Alpha-onlyskill
 Beta group Beta skill

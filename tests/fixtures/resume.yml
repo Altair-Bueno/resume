@@ -28,6 +28,8 @@ person:
   profiles:
     - network: GitHub
       url: https://github.com/ada-example
+    - network: Mastodon
+      url: https://example.social/@ada
   summary: Fixture summary with an apostrophe's worth of text.
 
 skills:

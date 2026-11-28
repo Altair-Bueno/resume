@@ -24,11 +24,7 @@
     [],
     text(
       size: 9.5pt,
-      contacts(person)
-        .map(c => box(if c.url == none { c.text } else { link(c.url, c.text) }))
-        .join(
-          h(0.5em) + text(fill: accent, sym.diamond.filled.small) + h(0.5em),
-        ),
+      contact-grid(person, columns: 2, fill: accent),
     ),
     above: 0.35em,
   )

@@ -40,17 +40,33 @@
   (address.city, address.region, address.country).dedup().join(", ")
 )
 
+/// Icon files in /src/assets/icons for each contact kind, and for the
+/// profile networks that have one. Other networks get `link`.
+#let icons = (
+  location: "map-pin",
+  nationality: "flag",
+  website: "world",
+  email: "mail",
+  phone: "phone",
+  github: "brand-github",
+  linkedin: "brand-linkedin",
+  orcid: "id",
+)
+
 /// Every way to reach the person, in print order, as dictionaries with a
 /// `kind` (location, nationality, website, profile, email or phone), a
-/// `label` naming it, its `value`, the `text` to print in a run of contacts
-/// (the value, labelled where it would be ambiguous), and an optional `url`.
+/// `label` naming it, its `value`, an optional `url` and the name of its
+/// `icon`.
 #let contacts(person) = {
   let item(kind, value, url: none, label: none) = (
     kind: kind,
     label: if label == none { t(kind) } else { label },
     value: value,
-    text: if kind == "nationality" { [#t(kind): #value] } else { value },
     url: url,
+    icon: icons.at(
+      if kind == "profile" { lower(label) } else { kind },
+      default: "link",
+    ),
   )
   let items = (item("location", locality(person.address)),)
   if "nationality" in person {
@@ -129,4 +145,53 @@
       entries.len() > 0
         and not (key == "languages" and languages-in-skills(data))
     ))
+)
+
+/// A contact's value, linked when it has a URL.
+#let linked(contact) = if contact.url == none { contact.value } else {
+  link(contact.url, contact.value)
+}
+
+/// A contact's icon as an SVG image, drawn in `fill` and described by the
+/// contact's label for screen readers.
+#let icon(contact, fill: black, ..args) = context {
+  // `alt` takes a string, so read the label from the language table rather
+  // than through `t`, which returns content.
+  let labels = database.lang.at(text.lang, default: database.lang.en)
+  image(
+    bytes(
+      read("/src/assets/icons/" + contact.icon + ".svg").replace(
+        "currentColor",
+        fill.to-hex(),
+      ),
+    ),
+    format: "svg",
+    alt: if contact.kind == "profile" { contact.label } else {
+      labels.at(contact.kind)
+    },
+    ..args,
+  )
+}
+
+
+/// A contact's icon for use inside a line of text: one em tall, but laid out
+/// in a cap-height box so it does not open up the line spacing.
+#let inline-icon(contact, fill: black) = box(height: 0.7em, move(
+  dy: -0.12em,
+  icon(contact, fill: fill, height: 1em),
+))
+
+/// The contacts in a grid that spans the line, filled row by row. Columns
+/// are as wide as their widest contact, and a value that wraps stays beside
+/// its icon.
+#let contact-grid(person, columns: 3, fill: black, gap: 0.3em, ..args) = grid(
+  columns: (auto,) * columns,
+  column-gutter: 1fr,
+  row-gutter: 0.55em,
+  ..args,
+  ..contacts(person).map(c => grid(
+    columns: 2,
+    column-gutter: gap,
+    inline-icon(c, fill: fill), linked(c),
+  )),
 )

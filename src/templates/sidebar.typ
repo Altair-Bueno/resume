@@ -1,8 +1,20 @@
 #import "/src/lib/format.typ": *
 
-#let navy = rgb("#1e3a5f")
-#let tint = rgb("#e4eaf0")
-#let muted = rgb("#4a5563")
+/// All text is black, on white or on the light strip, so it stays sharp in
+/// a black and white print. The accent only colours graphics: icons, rules,
+/// heading bars and the experience timeline.
+#let palette = (
+  ink: black,
+  paper: white,
+  strip: rgb("#eef1f4"),
+  accent: rgb("#0b57a4"),
+)
+/// Every text colour on every background it is printed on.
+#let text-on = (
+  (palette.ink, palette.paper),
+  (palette.ink, palette.strip),
+)
+#let accent = palette.accent
 #let semibold = "IBM Plex Sans SmBld"
 
 #let edge = 1.2cm
@@ -14,22 +26,42 @@
 #let aside = ("skills", "languages")
 
 #let side-section(title, body) = {
-  block(above: 1.6em, below: 0.6em, sticky: true, text(
-    font: semibold,
-    size: 10pt,
-    fill: navy,
-    title,
-  ))
+  block(above: 1.6em, below: 0.6em, sticky: true, {
+    box(width: 1.6em, height: 2.5pt, fill: accent)
+    v(0.35em, weak: true)
+    text(font: semibold, size: 10pt, title)
+  })
   body
 }
 
 #let main-section(title, body) = {
   block(above: 1.5em, below: 0.75em, sticky: true, {
-    text(font: semibold, size: 12.5pt, fill: navy, title)
+    text(font: semibold, size: 12.5pt, title)
     v(0.3em, weak: true)
-    line(length: 100%, stroke: 0.75pt + navy)
+    line(length: 100%, stroke: 1.5pt + accent)
   })
   body
+}
+
+/// Experience as a timeline: a rule down the left of each position, with a
+/// dot level with its title. The rule is a block stroke, so it follows the
+/// entry across a page break.
+#let timeline(entries) = for (i, body) in entries.enumerate() {
+  let last = i == entries.len() - 1
+  block(
+    above: 0pt,
+    below: 0pt,
+    inset: (left: 1em, bottom: if last { 0pt } else { 1em }),
+    stroke: (left: 1pt + accent),
+    breakable: true,
+    {
+      place(top + left, dx: -1em - 3.5pt, dy: 0.2em, circle(
+        radius: 3.5pt,
+        fill: accent,
+      ))
+      body
+    },
+  )
 }
 
 #let item(head, ..lines) = block(above: 0.75em, breakable: false, {
@@ -37,20 +69,20 @@
   for line in lines.pos().filter(x => x != none) { linebreak() + line }
 })
 
-#let entry(title, right, details: (), bullets: ()) = block(
-  above: 1em,
+#let entry(title, right, details: (), bullets: (), above: 1em) = block(
+  above: above,
   breakable: true,
   {
     block(below: 0.5em, sticky: true, {
       grid(
         columns: (1fr, auto),
         column-gutter: 1em,
-        strong(title), text(fill: muted, right),
+        strong(title), right,
       )
       let details = details.filter(x => x != none)
       if details.len() > 0 {
         v(0.35em, weak: true)
-        text(fill: navy, details.join(", "))
+        emph(details.join(", "))
       }
     })
     if bullets.len() > 0 { list(..bullets) }
@@ -86,17 +118,16 @@
       entry(link(c.url, c.name), month(c.date, lang), details: (c.issuer,))
     }
   } else if key == "experience" {
-    for position in entries {
-      entry(
-        position.title,
-        period(position, lang),
-        details: (
-          link(position.organization.url, position.organization.name),
-          position.at("location", default: none),
-        ),
-        bullets: position.at("highlights", default: ()),
-      )
-    }
+    timeline(entries.map(position => entry(
+      above: 0pt,
+      position.title,
+      period(position, lang),
+      details: (
+        link(position.organization.url, position.organization.name),
+        position.at("location", default: none),
+      ),
+      bullets: position.at("highlights", default: ()),
+    )))
   } else if key == "projects" {
     for project in entries {
       entry(
@@ -121,22 +152,31 @@
   }
 }
 
-/// A tinted left strip with the name, contacts and reference sections, and
-/// the experience in a wide main column. IBM Plex Sans with navy headings.
+/// A light left strip with the name, contacts, skills and languages, and the
+/// experience as a timeline in a wide main column. IBM Plex Sans in black,
+/// with a blue accent on graphics only.
 #let render(data) = {
   set page(
     paper: "a4",
     margin: (left: edge, right: 1.4cm, y: 1.4cm),
-    background: place(left + top, rect(
-      width: strip,
-      height: 100%,
-      fill: tint,
-    )),
+    background: place(left + top, {
+      rect(width: strip, height: 100%, fill: palette.strip)
+      place(left + top, dx: strip, rect(
+        width: 2pt,
+        height: 100%,
+        fill: accent,
+      ))
+    }),
   )
-  set text(font: "IBM Plex Sans", size: 9pt, lang: data.locale)
+  set text(
+    font: "IBM Plex Sans",
+    size: 9pt,
+    fill: palette.ink,
+    lang: data.locale,
+  )
   set par(leading: 0.55em, spacing: 0.75em)
   set list(
-    marker: text(fill: navy, sym.bullet),
+    marker: text(fill: accent, sym.bullet),
     indent: 0pt,
     body-indent: 0.55em,
     spacing: 0.5em,
@@ -154,15 +194,19 @@
       block(below: 0.5em, text(
         font: semibold,
         size: 19pt,
-        fill: navy,
         par(leading: 0.3em, person.name),
       ))
       block(below: 1.2em, text(size: 10.5pt, person.headline))
-      for c in contacts(person) {
-        item(c.label, if c.url == none { c.value } else {
-          link(c.url, c.value)
-        })
-      }
+      grid(
+        columns: (1.45em, 1fr),
+        row-gutter: 0.6em,
+        ..contacts(person)
+          .map(c => (
+            icon(c, fill: accent, height: 1.1em),
+            linked(c),
+          ))
+          .flatten(),
+      )
       for (key, entries) in sections.filter(((k, _)) => k in aside) {
         side-section(t(key), side-content(key, entries, data))
       }

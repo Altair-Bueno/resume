@@ -1,33 +1,36 @@
 Ada Example
-Software Engineer
-Springfield, Exampleland · Nationality: Examplish · example.com · github.com/ada-example · ada@example.com ·
-+34 600 00 00 00
-Fixture summary with an apostrophe’s worth of text.
+SoftwareEngineer
+Springfield,Exampleland Examplish example.com
+github.com/ada-example example.social/@ada ada@example.com
++34600 000000
+Fixturesummary with an apostrophe’s worth oftext.
 Skills
-Systems: Rust (tokio, no_std), Alpha-only skill
+Systems: Rust(tokio, no_std), Alpha-only skill
 Beta group: Beta skill
-Languages: English (Native speaker)
+Languages: English(Native speaker)
 Experience
-Position One
-Org One · Remote · Oct 2024 – Present
-• Shared highlight
-• Hidden in alpha
-Position Two
-Org Two · Jan 2020 – Jun 2022
-• Beta position highlight
+PositionOne
+OrgOne · Remote · Oct2024– Present
+• Sharedhighlight
+• Alpha highlight
+• Betahighlight
+• Hidden inalpha
+PositionTwo
+OrgTwo · Jan2020–Jun 2022
+• Betapositionhighlight
 Education
 Master of Examples
-Example University · 9.0 average mark · Sep 2018 – Jul 2020
+ExampleUniversity · 9.0average mark · Sep2018– Jul 2020
 Certifications
-Example Certificate · Example Issuer · Mar 2021
+ExampleCertificate · Example Issuer · Mar2021
 Open Source Projects
 example-project · github.com/ada-example/example-project
-Rust, Typst
-• Fixture project summary.
+Rust,Typst
+• Fixtureprojectsummary.
 • Project highlight
 Open Source Contributions
 upstream-project · github.com/upstream/upstream-project
 • Contribution highlight
-• Beta contribution
+• Betacontribution
 Publications
-Example, A. (2024). An example article. Journal of Examples, 1(2), 3–4. https://doi.org/10.1000/example
+Example, A.(2024). An example article. Journal of Examples, 1(2), 3–4. https://doi.org/10.1000/example

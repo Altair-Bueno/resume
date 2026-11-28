@@ -14,9 +14,7 @@
     block(below: 0.8em, text(size: 22pt, weight: "bold", person.name))
     block(below: 0.7em, text(size: 13pt, fill: accent, person.headline))
     set text(size: 9pt, fill: muted)
-    contacts(person)
-      .map(c => box(if c.url == none { c.text } else { link(c.url, c.text) }))
-      .join(h(0.6em) + sym.dot.c + h(0.6em))
+    contact-grid(person, fill: accent)
   })
   par(person.summary)
 }
