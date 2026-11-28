@@ -84,7 +84,13 @@
       title: p.title,
       author: p.authors,
       date: p.year,
-      parent: (type: "periodical", title: p.journal),
+      parent: (
+        type: "periodical",
+        title: p.journal,
+        ..if "volume" in p { (volume: p.volume) },
+        ..if "issue" in p { (issue: p.issue) },
+      ),
+      ..if "pages" in p { (page-range: p.pages) },
       ..if "doi" in p { (serial-number: (doi: p.doi)) },
     )
     section(t("publications"), bibliography(

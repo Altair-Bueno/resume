@@ -254,9 +254,12 @@ publications:
       over the cloud-to-things continuum
     authors:
       - Bueno, Altair
-      - Rubio, Bartolome
-      - Martin, Cristian
-      - Diaz, Manuel
+      - Rubio, Bartolomé
+      - Martín, Cristian
+      - Díaz, Manuel
     year: 2024
     journal: "Software: Practice and Experience"
+    volume: 54
+    issue: 8
+    pages: 1297-1311
     doi: 10.1002/spe.3318

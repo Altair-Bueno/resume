@@ -304,6 +304,13 @@
         },
         "year": { "type": "integer" },
         "journal": { "$ref": "#/$defs/text" },
+        "volume": { "type": "integer", "minimum": 1 },
+        "issue": { "type": "integer", "minimum": 1 },
+        "pages": {
+          "type": "string",
+          "pattern": "^[0-9]+(-[0-9]+)?$",
+          "description": "First and last page, as FIRST-LAST"
+        },
         "doi": { "type": "string", "pattern": "^10\\.[0-9]+/" }
       }
     }

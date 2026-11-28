@@ -108,4 +108,7 @@ publications:
     authors: ["Example, Ada"]
     year: 2024
     journal: Journal of Examples
+    volume: 1
+    issue: 2
+    pages: 3-4
     doi: 10.1000/example
