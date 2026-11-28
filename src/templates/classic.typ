@@ -1,3 +1,9 @@
+// Classic: a clean single-column resume in Source Sans 3, with a blue
+// accent, small caps section headings over a thin rule and flush-left
+// entries (title, then a muted line of organisation, place and dates).
+// Contacts sit in a three-column grid under the headline.
+// Use for: general applications and job portals; the safest choice.
+//
 // Layout loosely derived from Rezume, a resume template for developers
 // Author: Nanu Panchamurthy
 // Based off of: https://www.overleaf.com/latex/templates/rezume/kfrvqywfkwjs

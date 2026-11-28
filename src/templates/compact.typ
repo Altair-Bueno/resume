@@ -1,3 +1,10 @@
+// Compact: the LaTeX engineering resume look popularised by Jake's
+// Resume, in New Computer Modern. Centred small caps name, small caps
+// headings over full-width rules, dense entries with the dates after the
+// title. Black only.
+// Use for: North American style software roles and job portals, where a
+// dense, familiar layout is expected.
+
 #import "/src/lib/format.typ": *
 
 #let rule = 0.6pt + black

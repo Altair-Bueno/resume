@@ -1,3 +1,11 @@
+// Datasheet: styled after a semiconductor component datasheet, in IBM Plex
+// Sans. A slate title band with name and headline, a shaded contact band,
+// numbered sections with solid badges, boxed tables for skills, education,
+// certifications and contributions, grey title bars over each position, a
+// running footer and IEEE references.
+// Use for: defence, automotive and manufacturing employers; the recommended
+// default for embedded roles. Extracts cleanly for job portals.
+
 #import "/src/lib/format.typ": *
 
 #let slate = rgb("#24384c")

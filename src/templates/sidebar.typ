@@ -1,3 +1,11 @@
+// Sidebar: a two-column resume in IBM Plex Sans. A light strip on the left
+// holds the name, contacts, skills and languages; the main column holds the
+// summary, experience (drawn as a timeline), education and the rest. All
+// text is black for black and white printing; a blue accent colours only
+// the graphics.
+// Use for: sending to people and job portals alike; reads the strip first,
+// then the main column.
+
 #import "/src/lib/format.typ": *
 
 /// All text is black, on white or on the light strip, so it stays sharp in

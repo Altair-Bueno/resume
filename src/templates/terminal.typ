@@ -1,3 +1,8 @@
+// Terminal: a nerdy resume set entirely in IBM Plex Mono, with light code
+// editor colours, `#` section headings, `//` comments for secondary details
+// and dates written as Rust ranges (`2024-10..`, `2022-11..2023-09`).
+// Use for: startups and edge computing companies.
+
 #import "/src/lib/format.typ": *
 
 #let ink = rgb("#1f2328")

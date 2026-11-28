@@ -1,3 +1,9 @@
+// Modern: a Swiss-style sans resume in Source Sans 3 with a teal accent.
+// Section titles sit in a wide left column, entries in the right column
+// with dates after the title and organisation details in the accent colour.
+// Use for: general applications that want a slightly more designed look
+// than classic.
+
 #import "/src/lib/format.typ": *
 
 #let accent = rgb("#0f6b6b")

@@ -1,3 +1,10 @@
+// Editorial: a magazine-like layout in Libertinus Serif, black only. A
+// large name, the summary as a lead paragraph, a heavy full-width rule
+// opening each section, and dates, places and links in a right margin
+// column level with each entry's heading.
+// Use for: sending directly to people. In job portals the certification
+// dates extract after all the certification names.
+
 #import "/src/lib/format.typ": *
 
 #let margin = 4.4cm

@@ -1,3 +1,10 @@
+// Gutter: a European CV in the moderncv tradition, in Libertinus Serif with
+// a burgundy accent. Dates and labels sit in a narrow left gutter, section
+// headings carry a coloured bar in that gutter.
+// Note: every entry line starts with a date, which the Harvard resume guide
+// advises against ("DON'T: Start each line with a date"). Kept as an
+// option, not recommended as a default.
+
 #import "/src/lib/format.typ": *
 
 #let accent = rgb("#8c2f39")
