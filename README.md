@@ -2,13 +2,14 @@
 
 Altair's resume
 
-![Thumbnail](https://github.com/Altair-Bueno/resume/releases/latest/download/thumbnail.png)
+![Thumbnail](https://github.com/Altair-Bueno/resume/releases/latest/download/classic-full-thumbnail.png)
 
 The resume is written in [Typst](https://typst.app). The data lives in
 [`data/resume.yml`](data/resume.yml), typed by
 [`docs/resume.schema.json`](docs/resume.schema.json), and the template lives in
 [`src`](src). The data defines several variants, each tailored to a role. Every
-release ships `resume-<variant>.pdf` for each of them, plus `thumbnail.png`.
+release ships `<template>-<variant>.pdf` and `<template>-<variant>-thumbnail.png`
+for every template and variant.
 
 # Requirements
 
@@ -25,9 +26,9 @@ mise generate git-pre-commit --write  # Run the checks before each commit
 
 ```bash
 mise run validate        # Check the data against the schema
-mise run build           # out/resume-full.pdf
-mise run build embedded  # out/resume-embedded.pdf
-mise run thumbnail       # out/thumbnail.png, from full (or pass a variant)
+mise run build                   # out/classic-full.pdf
+mise run build sidebar embedded  # out/sidebar-embedded.pdf
+mise run thumbnail               # out/classic-full-thumbnail.png (takes the same arguments as build)
 mise run watch           # Live preview while editing
 ```
 

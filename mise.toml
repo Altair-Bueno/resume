@@ -86,13 +86,13 @@ done
 """
 
 [tasks.thumbnail]
-description = "Render the first page of a resume to out/thumbnail.png"
+description = "Render the first page of a resume to out/<template>-<variant>-thumbnail.png"
 usage = """
 arg "[template]" default="classic"
 arg "[variant]" default="full"
 """
 depends = ["build {{usage.template}} {{usage.variant}}"]
-run = 'pdftoppm -png -r 150 -f 1 -l 1 -singlefile "out/${usage_template}-${usage_variant}.pdf" out/thumbnail'
+run = 'pdftoppm -png -r 150 -f 1 -l 1 -singlefile "out/${usage_template}-${usage_variant}.pdf" "out/${usage_template}-${usage_variant}-thumbnail"'
 
 [tasks.watch]
 description = "Recompile a resume on every change"
