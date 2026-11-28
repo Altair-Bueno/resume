@@ -11,6 +11,12 @@
       "enum": ["en"],
       "description": "ISO 639-1 code of a language in src/lib/lang.toml"
     },
+    "tags": {
+      "type": "object",
+      "description": "Every tag items and variants may use, keyed by name, with what it covers",
+      "propertyNames": { "$ref": "#/$defs/tag" },
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    },
     "variants": {
       "type": "object",
       "description": "Resume variants, keyed by name. Each one becomes resume-<name>.pdf.",
