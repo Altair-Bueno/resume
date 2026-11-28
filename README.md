@@ -52,5 +52,5 @@ gh workflow run ci.yml --ref master
 
 The software is MIT licensed ([LICENSE](LICENSE)). The layout derives from
 Rezume (see [`src/lib/components.typ`](src/lib/components.typ)), Source Sans 3
-is under the [SIL Open Font License 1.1](src/fonts/LICENSE.txt), and the data
+is under the [SIL Open Font License 1.1](src/fonts/source-sans-3/LICENSE.txt), and the data
 under [`data`](data) belongs to Altair Bueno.
