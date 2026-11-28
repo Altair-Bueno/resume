@@ -1,6 +1,7 @@
 Ada Example
 Software Engineer
-Springfield, Exampleland · example.com · github.com/ada-example · ada@example.com · +34 600 00 00 00
+Springfield, Exampleland · Nationality: Examplish · example.com · github.com/ada-example · ada@example.com ·
++34 600 00 00 00
 Fixture summary with an apostrophe’s worth of text.
 Skills
 Systems: Rust (tokio, no_std), Alpha-only skill
@@ -24,5 +25,9 @@ example-project · github.com/ada-example/example-project
 Rust, Typst
 • Fixture project summary.
 • Project highlight
+Open Source Contributions
+upstream-project · github.com/upstream/upstream-project
+• Contribution highlight
+• Beta contribution
 Publications
 Example, A. (2024). An example article. Journal of Examples. https://doi.org/10.1000/example

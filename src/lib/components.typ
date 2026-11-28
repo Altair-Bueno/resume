@@ -45,8 +45,12 @@
     (person.at("website", default: none),)
       + person.at("profiles", default: ()).map(p => p.url)
   ).filter(url => url != none)
+  let nationality = if "nationality" in person {
+    ([#t("nationality"): #person.nationality],)
+  } else { () }
   let contacts = (
     (place,)
+      + nationality
       + links.map(url => link(url, display-url(url)))
       + (
         link("mailto:" + person.email, person.email),

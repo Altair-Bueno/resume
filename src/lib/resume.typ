@@ -65,6 +65,19 @@
         bullets: (project.summary,) + project.at("highlights", default: ()),
       )
     })
+  } else if key == "contributions" {
+    section(t("contributions"), for contribution in entries {
+      entry(
+        (
+          link(contribution.url, strong(contribution.name)),
+          link(contribution.url, text(
+            fill: muted,
+            display-url(contribution.url),
+          )),
+        ).join(separator),
+        bullets: contribution.highlights,
+      )
+    })
   } else if key == "publications" {
     let to-hayagriva(p) = (
       type: p.type,

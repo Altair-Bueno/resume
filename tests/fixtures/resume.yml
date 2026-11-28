@@ -19,6 +19,7 @@ person:
   headline: Software Engineer
   email: ada@example.com
   phone: "+34 600 00 00 00"
+  nationality: Examplish
   website: https://example.com/
   address:
     city: Springfield
@@ -91,6 +92,14 @@ projects:
     summary: Fixture project summary.
     highlights:
       - Project highlight
+
+contributions:
+  - name: upstream-project
+    url: https://github.com/upstream/upstream-project
+    highlights:
+      - Contribution highlight
+      - text: Beta contribution
+        tags: [beta]
 
 publications:
   - id: example2024

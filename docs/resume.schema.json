@@ -43,6 +43,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/project" }
     },
+    "contributions": {
+      "type": "array",
+      "description": "Work merged into projects owned by others",
+      "items": { "$ref": "#/$defs/contribution" }
+    },
     "publications": {
       "type": "array",
       "items": { "$ref": "#/$defs/publication" }
@@ -134,6 +139,7 @@
               "education",
               "certifications",
               "projects",
+              "contributions",
               "publications"
             ]
           },
@@ -149,13 +155,13 @@
       "properties": {
         "name": { "$ref": "#/$defs/text" },
         "headline": { "$ref": "#/$defs/text" },
-        "photo": { "$ref": "#/$defs/url" },
         "email": { "type": "string", "format": "email" },
         "phone": {
           "type": "string",
           "pattern": "^\\+[0-9 ]+$",
           "description": "International format, as displayed"
         },
+        "nationality": { "$ref": "#/$defs/text" },
         "website": { "$ref": "#/$defs/url" },
         "address": {
           "type": "object",
@@ -266,6 +272,17 @@
         },
         "summary": { "$ref": "#/$defs/text" },
         "highlights": { "$ref": "#/$defs/text-items" }
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "$ref": "#/$defs/selectable",
+      "unevaluatedProperties": false,
+      "required": ["name", "url", "highlights"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/url" },
+        "highlights": { "$ref": "#/$defs/text-items", "minItems": 1 }
       }
     },
     "publication": {

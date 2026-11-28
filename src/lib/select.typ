@@ -5,12 +5,14 @@
   "education",
   "certifications",
   "projects",
+  "contributions",
   "publications",
 )
 #let nested = (
   skills: "items",
   experience: "highlights",
   projects: "highlights",
+  contributions: "highlights",
 )
 
 #let collect(value, key) = if type(value) == dictionary {
