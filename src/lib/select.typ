@@ -36,13 +36,18 @@
       errors.push("duplicate id `" + id + "`")
     }
   }
-  let known-tags = collect(data.variants.values(), "tags")
+  let known-tags = data.at("tags", default: (:)).keys()
   for tag in collect(content-of(data), "tags").dedup() {
     if tag not in known-tags {
-      errors.push("tag `" + tag + "` is not used by any variant")
+      errors.push("tag `" + tag + "` is not declared in `tags`")
     }
   }
   for (name, variant) in data.variants {
+    for tag in variant.at("tags", default: ()) {
+      if tag not in known-tags {
+        errors.push("variant `" + name + "` uses undeclared tag `" + tag + "`")
+      }
+    }
     for id in variant.at("hide", default: ()) {
       if id not in ids {
         errors.push("variant `" + name + "` hides unknown id `" + id + "`")

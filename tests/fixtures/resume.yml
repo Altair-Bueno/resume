@@ -2,6 +2,10 @@
 title: Fixture Resume
 locale: en
 
+tags:
+  alpha: Alpha items
+  beta: Beta items
+
 variants:
   full: {}
   alpha:

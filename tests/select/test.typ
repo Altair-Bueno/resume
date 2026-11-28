@@ -59,8 +59,10 @@
 #broken.experience.first().highlights.push((id: "shared-hidden", text: "Twin"))
 #broken.experience.first().highlights.push((text: "Typo", tags: ("alpah",)))
 #broken.variants.alpha.hide.push("missing")
+#broken.variants.beta.tags.push("gamma")
 #assert.eq(check(broken), (
   "duplicate id `shared-hidden`",
-  "tag `alpah` is not used by any variant",
+  "tag `alpah` is not declared in `tags`",
   "variant `alpha` hides unknown id `missing`",
+  "variant `beta` uses undeclared tag `gamma`",
 ))

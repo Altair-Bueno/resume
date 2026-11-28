@@ -2,31 +2,13 @@
 title: Altair Bueno's Resume
 locale: en
 
+tags:
+  embedded: Embedded Linux, firmware and device work
+  rust: Rust libraries, services and contributions
+  cloud: Cloud, Kubernetes and backend infrastructure
+
 variants:
   full: {}
-  embedded:
-    tags: [embedded]
-    hide: &unrelated [cloud-skills, load-testing, opentwins, cluster-admin, ditto]
-  rust:
-    tags: [rust]
-    hide: *unrelated
-    headline: Rust Systems Engineer
-    summary: >-
-      Systems engineer writing Rust for embedded Linux, in production on
-      hundreds of thousands of connected HVAC devices at Airzone. Introduced
-      Rust to the device software stack and built its update daemon, early-boot
-      init, networking library and MQTT service, integrated with legacy C code
-      through hand-written FFI. Maintains no_std Rust libraries and contributes
-      to upstream open source projects.
-    sections:
-      - skills
-      - languages
-      - experience
-      - projects
-      - contributions
-      - education
-      - certifications
-      - publications
 
 person:
   name: Altair Bueno Calvente
@@ -60,6 +42,7 @@ person:
 
 skills:
   - name: Embedded Linux
+    tags: [embedded]
     items:
       - Yocto (kas, bitbake, openembedded)
       - Boards (NXP i.MX6, i.MX91, STM32MP1, ESP32-P4, ESP32-C3)
@@ -68,10 +51,14 @@ skills:
       - System services (systemd, D-Bus, NetworkManager, BlueZ, wpa_supplicant)
   - name: Programming
     items:
-      - Rust (tokio, no_std, FFI, proc-macros, serde, cargo)
-      - C (C11, POSIX, GLib, OpenSSL, CMake)
+      - text: Rust (tokio, no_std, FFI, proc-macros, serde, cargo)
+        tags: [rust, embedded]
+      - text: C (C11, POSIX, GLib, OpenSSL, CMake)
+        tags: [embedded]
       - Python (pytest, tooling)
-      - Protocols (MQTT, D-Bus, Bluetooth LE, Modbus, BACnet MS/TP, HomeKit)
+      - text: Protocols (MQTT, D-Bus, Bluetooth LE, Modbus, BACnet MS/TP,
+          HomeKit)
+        tags: [embedded]
   - name: Quality
     items:
       - Testing (libFuzzer, sanitizers, Miri, clang-tidy, code coverage,
@@ -80,6 +67,7 @@ skills:
       - Containers (Docker, devcontainers)
   - id: cloud-skills
     name: Cloud
+    tags: [cloud]
     items:
       - Kubernetes (kubectl, helm, kustomize)
       - Message brokers (Apache Kafka, MQTT)
@@ -102,25 +90,30 @@ experience:
     location: Málaga, Spain (on-site)
     start: 2024-10
     highlights:
-      - Built and own the Yocto-based operating system of a next-generation NXP
-        i.MX91-based IoT gateway, with secure boot, an encrypted root filesystem
-        and atomic A/B updates. Shrank the initramfs by 97% and the kernel image
-        by 56% to fit boards with small NAND flash
-      - Replaced two legacy updaters with a single Rust update service that adds
-        signed packages, automatic rollback and anti-downgrade protection,
-        giving hundreds of thousands of devices across two hardware generations
-        one unified update path, meeting CRA requirements
-      - Proposed and led the adoption of Rust for device software, now the
-        language of the update daemon, the early-boot init, networking and the
-        MQTT service
-      - Built the Rust networking library behind the core firmware
-        (Bluetooth LE provisioning, WPA3 Wi-Fi, NetworkManager), linked into C
-        through FFI and covered by hundreds of tests
+      - text: Built and own the Yocto-based operating system of a
+          next-generation NXP i.MX91-based IoT gateway, with secure boot, an
+          encrypted root filesystem and atomic A/B updates. Shrank the initramfs
+          by 97% and the kernel image by 56% to fit boards with small NAND flash
+        tags: [embedded]
+      - text: Replaced two legacy updaters with a single Rust update service
+          that adds signed packages, automatic rollback and anti-downgrade
+          protection, giving hundreds of thousands of devices across two
+          hardware generations one unified update path, meeting CRA requirements
+        tags: [embedded, rust]
+      - text: Proposed and led the adoption of Rust for device software, now the
+          language of the update daemon, the early-boot init, networking and the
+          MQTT service
+        tags: [rust]
+      - text: Built the Rust networking library behind the core firmware
+          (Bluetooth LE provisioning, WPA3 Wi-Fi, NetworkManager), linked into C
+          through FFI and covered by hundreds of tests
+        tags: [embedded, rust]
       - Designed the shared GitLab CI and CMake modules used by over a dozen
         internal repositories, making key CI jobs up to 70% faster
-      - Built Grafana dashboards, OpenTelemetry metrics and command-line tools
-        to diagnose production bugs on the deployed fleet, and fixed a watchdog
-        crash loop, a glibc deadlock and NAND flash wear
+      - text: Built Grafana dashboards, OpenTelemetry metrics and command-line
+          tools to diagnose production bugs on the deployed fleet, and fixed a
+          watchdog crash loop, a glibc deadlock and NAND flash wear
+        tags: [embedded, cloud]
       - text: Unblocked Apple HomeKit certification by porting the accessory
           stack to the new platform
         tags: [embedded]
@@ -136,22 +129,28 @@ experience:
       - id: load-testing
         text: Load tested Airzone Cloud with k6 and Grafana to evaluate its
           performance and reliability
-      - Wrote a paper on techniques IoT companies can use to reduce cloud costs
+        tags: [cloud]
+      - text: Wrote a paper on techniques IoT companies can use to reduce cloud
+          costs
+        tags: [cloud]
   - title: Research intern
     organization: *ertis
     location: Málaga, Spain (on-site)
     start: 2022-11
     end: 2023-09
     highlights:
-      - Built a distributed deep neural network inference system that runs
-        TensorFlow models as Python functions on Kubernetes, connected through
-        Apache Kafka
+      - text: Built a distributed deep neural network inference system that runs
+          TensorFlow models as Python functions on Kubernetes, connected through
+          Apache Kafka
+        tags: [cloud]
       - id: opentwins
         text: Fixed issues in the OpenTwins framework caused by the Eclipse Ditto
           digital twin platform
+        tags: [cloud]
       - id: cluster-admin
         text: Managed Kubernetes clusters, SQL and NoSQL databases, Linux
           servers and CI/CD pipelines for the research group
+        tags: [cloud]
 
 education:
   - degree: Master
@@ -171,10 +170,12 @@ education:
 
 certifications:
   - name: Embedded Linux networking
+    tags: [embedded]
     issuer: Bootlin
     date: 2026-11
     url: https://bootlin.com/doc/training/certificates/2026/networking/altair-bueno-calvente-3a0af6b4d69fe37d7a9eceb1d69e42ae11f29f62/
   - name: Yocto Project and OpenEmbedded System Development
+    tags: [embedded]
     issuer: Bootlin
     date: 2025-09
     url: https://bootlin.com/doc/training/certificates/2025/yocto-stm32/altair-bueno-d58b5c89007fba420bd2ae2119744534c786ea49/
@@ -185,6 +186,7 @@ certifications:
 
 projects:
   - name: encode
+    tags: [rust, embedded]
     kind: Library
     url: https://github.com/Altair-Bueno/encode
     start: 2025-02
@@ -194,6 +196,7 @@ projects:
       - Combinators and traits for writing UTF-8 and raw byte encoders
       - no_std and no_alloc compatible, with no unsafe code
   - name: cjson-rs
+    tags: [rust, embedded]
     kind: Library
     url: https://github.com/Corporacion-Empresarial-Altra-R-D/cjsonrs
     start: 2024-12
@@ -205,7 +208,7 @@ projects:
       - Implements serde's Serialize and Deserialize traits
       - 99% line coverage
   - name: axum-template
-    tags: [rust]
+    tags: [rust, cloud]
     kind: Library
     url: https://github.com/Altair-Bueno/axum-template
     start: 2022-08
@@ -215,37 +218,40 @@ projects:
     highlights:
       - Fully documented API that follows semantic versioning
 
-contributions:
-  - name: uptane/meta-updater
-    url: https://github.com/uptane/meta-updater
-    highlights:
-      - Added a UBIFS image type with a separate /boot for U-Boot, initramfs
-        builds across multiconfigs and an optional update client
-  - name: ostreedev/ostree
-    url: https://github.com/ostreedev/ostree
-    highlights:
-      - Fixed early boot failing on a leftover /sysroot.tmp
-  - name: tokio-rs/axum
-    tags: [rust]
-    url: https://github.com/tokio-rs/axum
-    highlights:
-      - Added the WithRejection extractor to axum-extra and an error handling
-        example
-  - name: winnow-rs/winnow
-    tags: [rust]
-    url: https://github.com/winnow-rs/winnow
-    highlights:
-      - Added the try_fold and verify_fold parser combinators
-  - name: taiki-e/cargo-llvm-cov
-    tags: [rust]
-    url: https://github.com/taiki-e/cargo-llvm-cov
-    highlights:
-      - Added support for ignoring vendored sources in coverage reports
-  - id: ditto
-    name: eclipse-ditto/ditto
-    url: https://github.com/eclipse-ditto/ditto
-    highlights:
-      - Fixed inter-cluster connectivity in the Helm chart
+# contributions:
+#   - name: uptane/meta-updater
+#     tags: [embedded]
+#     url: https://github.com/uptane/meta-updater
+#     highlights:
+#       - Added a UBIFS image type with a separate /boot for U-Boot, initramfs
+#         builds across multiconfigs and an optional update client
+#   - name: ostreedev/ostree
+#     tags: [embedded]
+#     url: https://github.com/ostreedev/ostree
+#     highlights:
+#       - Fixed early boot failing on a leftover /sysroot.tmp
+#   - name: tokio-rs/axum
+#     tags: [rust, cloud]
+#     url: https://github.com/tokio-rs/axum
+#     highlights:
+#       - Added the WithRejection extractor to axum-extra and an error handling
+#         example
+#   - name: winnow-rs/winnow
+#     tags: [rust]
+#     url: https://github.com/winnow-rs/winnow
+#     highlights:
+#       - Added the try_fold and verify_fold parser combinators
+#   - name: taiki-e/cargo-llvm-cov
+#     tags: [rust]
+#     url: https://github.com/taiki-e/cargo-llvm-cov
+#     highlights:
+#       - Added support for ignoring vendored sources in coverage reports
+#   - id: ditto
+#     name: eclipse-ditto/ditto
+#     tags: [cloud]
+#     url: https://github.com/eclipse-ditto/ditto
+#     highlights:
+#       - Fixed inter-cluster connectivity in the Helm chart
 
 publications:
   - id: bueno2024faas

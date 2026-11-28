@@ -27,7 +27,7 @@ mise generate git-pre-commit --write  # Run the checks before each commit
 ```bash
 mise run validate        # Check the data against the schema
 mise run build                   # out/classic-full.pdf
-mise run build sidebar embedded  # out/sidebar-embedded.pdf
+mise run build sidebar full      # out/sidebar-full.pdf
 mise run thumbnail               # out/classic-full-thumbnail.png (takes the same arguments as build)
 mise run watch           # Live preview while editing
 ```
