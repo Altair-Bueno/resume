@@ -1,20 +1,24 @@
 #!/bin/sh
 # Usage: reading-order.sh PDF MARKERS
 # Fails unless every line of MARKERS appears, in order, as a line of the
-# PDF's extracted text. Catches layouts that make extractors detach text
-# from the entry it belongs to.
+# PDF's text extracted in content order (-raw). Whitespace is ignored, as raw
+# extraction drops some word gaps. Catches layouts whose text Typst emits out
+# of logical order.
 set -eu
 
-pdftotext "$1" - | awk -v markers="$2" '
+pdftotext -raw "$1" - | awk -v markers="$2" '
+  function squash(s) { gsub(/[ \t\r\f\v]/, "", s); return s }
   BEGIN {
     i = n = 0
-    while ((getline line < markers) > 0) if (line != "") expected[n++] = line
+    while ((getline line < markers) > 0) {
+      if (squash(line) != "") { shown[n] = line; expected[n++] = squash(line) }
+    }
   }
-  i < n && $0 == expected[i] { i++ }
+  i < n && squash($0) == expected[i] { i++ }
   END {
     if (i < n) {
       printf "reading order broken: expected \"%s\" after \"%s\"\n",
-        expected[i], (i > 0 ? expected[i - 1] : "start of document") > "/dev/stderr"
+        shown[i], (i > 0 ? shown[i - 1] : "start of document") > "/dev/stderr"
       exit 1
     }
   }

@@ -34,37 +34,74 @@ run = "tt run"
 hide = true
 run = "mkdir -p out"
 
-[tasks.fixture]
-description = "Compile the fixture resume to out/fixture.pdf"
-depends = ["out"]
-run = "typst compile --pdf-standard ua-1 --input data=/tests/fixtures/resume.yml src/templates/resume.typ out/fixture.pdf"
-
-[tasks.reading-order]
-description = "Check that text extracted from the fixture keeps its reading order"
-depends = ["fixture"]
-run = "tests/reading-order.sh out/fixture.pdf tests/fixtures/reading-order.txt"
+[tasks.templates]
+description = "Print the resume templates as a JSON array"
+run = """
+printf '%s\n' src/templates/*.typ \
+  | sed 's#.*/##; s#\\.typ$##' \
+  | awk 'BEGIN { printf "[" } { printf "%s\\"%s\\"", (NR > 1 ? "," : ""), $0 } END { print "]" }'
+"""
 
 [tasks.variants]
 description = "Print the resume variants as a JSON array"
-run = "typst eval 'query(<variants>).first().value' --in src/templates/resume.typ"
+run = "typst eval 'query(<variants>).first().value' --in src/main.typ"
+
+[tasks.fixture]
+description = "Compile the fixture resume with a template to out/fixture-<template>.pdf"
+usage = 'arg "[template]" default="classic"'
+depends = ["out"]
+run = 'typst compile --pdf-standard ua-1 --input data=/tests/fixtures/resume.yml --input "template=${usage_template}" src/main.typ "out/fixture-${usage_template}.pdf"'
+
+[tasks.reading-order]
+description = "Check that text extracted from every template keeps its reading order"
+depends = ["out"]
+run = """
+set -e
+for file in src/templates/*.typ; do
+  template=$(basename "$file" .typ)
+  typst compile --pdf-standard ua-1 --input data=/tests/fixtures/resume.yml --input "template=$template" src/main.typ "out/fixture-$template.pdf"
+  tests/reading-order.sh "out/fixture-$template.pdf" "tests/fixtures/reading-order/$template.txt"
+done
+"""
 
 [tasks.build]
-description = "Compile a resume variant to out/resume-<variant>.pdf"
-usage = 'arg "[variant]" default="full"'
+description = "Compile a resume to out/<template>-<variant>.pdf"
+usage = """
+arg "[template]" default="classic"
+arg "[variant]" default="full"
+"""
 depends = ["out"]
-run = 'typst compile --pdf-standard ua-1 --input "variant=${usage_variant}" src/templates/resume.typ "out/resume-${usage_variant}.pdf"'
+run = 'typst compile --pdf-standard ua-1 --input "template=${usage_template}" --input "variant=${usage_variant}" src/main.typ "out/${usage_template}-${usage_variant}.pdf"'
+
+[tasks.build-all]
+description = "Compile every template with every variant"
+depends = ["out"]
+run = """
+set -e
+for template in $(mise run --quiet templates | tr -d '[]"' | tr ',' ' '); do
+  for variant in $(mise run --quiet variants | tr -d '[]"' | tr ',' ' '); do
+    typst compile --pdf-standard ua-1 --input "template=$template" --input "variant=$variant" src/main.typ "out/$template-$variant.pdf"
+  done
+done
+"""
 
 [tasks.thumbnail]
-description = "Render the first page of a resume variant to out/thumbnail.png"
-usage = 'arg "[variant]" default="full"'
-depends = ["build {{usage.variant}}"]
-run = "pdftoppm -png -r 150 -f 1 -l 1 -singlefile out/resume-${usage_variant}.pdf out/thumbnail"
+description = "Render the first page of a resume to out/<template>-<variant>-thumbnail.png"
+usage = """
+arg "[template]" default="classic"
+arg "[variant]" default="full"
+"""
+depends = ["build {{usage.template}} {{usage.variant}}"]
+run = 'pdftoppm -png -r 150 -f 1 -l 1 -singlefile "out/${usage_template}-${usage_variant}.pdf" "out/${usage_template}-${usage_variant}-thumbnail"'
 
 [tasks.watch]
-description = "Recompile a resume variant on every change"
-usage = 'arg "[variant]" default="full"'
+description = "Recompile a resume on every change"
+usage = """
+arg "[template]" default="classic"
+arg "[variant]" default="full"
+"""
 depends = ["out"]
-run = 'typst watch --input "variant=${usage_variant}" src/templates/resume.typ "out/resume-${usage_variant}.pdf"'
+run = 'typst watch --input "template=${usage_template}" --input "variant=${usage_variant}" src/main.typ "out/${usage_template}-${usage_variant}.pdf"'
 
 [tasks.release]
 description = "Publish a GitHub release with the files in out/"

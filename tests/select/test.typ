@@ -43,6 +43,13 @@
 ))
 #assert.eq(beta.skills.first().items, ("Rust (tokio, no_std)",))
 
+// Contribution highlights follow the same tag rules.
+#assert.eq(full.contributions.first().highlights, (
+  "Contribution highlight",
+  "Beta contribution",
+))
+#assert.eq(alpha.contributions.first().highlights, ("Contribution highlight",))
+
 // `sections` picks and orders sections.
 #assert.eq(select(data, "reordered").order, ("education", "experience"))
 #assert.eq(full.order.first(), "skills")

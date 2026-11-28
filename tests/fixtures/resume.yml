@@ -19,6 +19,7 @@ person:
   headline: Software Engineer
   email: ada@example.com
   phone: "+34 600 00 00 00"
+  nationality: Examplish
   website: https://example.com/
   address:
     city: Springfield
@@ -27,6 +28,8 @@ person:
   profiles:
     - network: GitHub
       url: https://github.com/ada-example
+    - network: Mastodon
+      url: https://example.social/@ada
   summary: Fixture summary with an apostrophe's worth of text.
 
 skills:
@@ -92,6 +95,14 @@ projects:
     highlights:
       - Project highlight
 
+contributions:
+  - name: upstream-project
+    url: https://github.com/upstream/upstream-project
+    highlights:
+      - Contribution highlight
+      - text: Beta contribution
+        tags: [beta]
+
 publications:
   - id: example2024
     type: article
@@ -99,4 +110,7 @@ publications:
     authors: ["Example, Ada"]
     year: 2024
     journal: Journal of Examples
+    volume: 1
+    issue: 2
+    pages: 3-4
     doi: 10.1000/example

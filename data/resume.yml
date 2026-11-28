@@ -6,16 +6,34 @@ variants:
   full: {}
   embedded:
     tags: [embedded]
-  cloud:
-    tags: [cloud]
-    pages: 1
+    hide: &unrelated [cloud-skills, load-testing, opentwins, cluster-admin, ditto]
+  rust:
+    tags: [rust]
+    hide: *unrelated
+    headline: Rust Systems Engineer
+    summary: >-
+      Systems engineer writing Rust for embedded Linux, in production on
+      hundreds of thousands of connected HVAC devices at Airzone. Introduced
+      Rust to the device software stack and built its update daemon, early-boot
+      init, networking library and MQTT service, integrated with legacy C code
+      through hand-written FFI. Maintains no_std Rust libraries and contributes
+      to upstream open source projects.
+    sections:
+      - skills
+      - languages
+      - experience
+      - projects
+      - contributions
+      - education
+      - certifications
+      - publications
 
 person:
   name: Altair Bueno Calvente
-  headline: Software Engineer
-  photo: https://avatars.githubusercontent.com/u/67512202
+  headline: Embedded Linux & Rust Engineer
   email: business.altair.bueno@outlook.com
   phone: "+34 655 13 48 02"
+  nationality: Spanish (EU citizen)
   website: https://altair-bueno.github.io
   address:
     postal-code: "29001"
@@ -33,40 +51,40 @@ person:
       username: 0009-0001-3124-1742
       url: https://orcid.org/0009-0001-3124-1742
   summary: >-
-    Software Engineer specialising in Rust and C for embedded Linux, currently
-    working as an R&D Cloud Software Engineer at Airzone. I build and maintain
-    Yocto-based distributions for IMX and STM32 devices, covering kernel
-    modules, device trees, bootloaders and userspace daemons, along with the
-    cloud services those devices talk to. I rewrote the Wi-Fi connectivity stack
-    behind Airzone's IoT fleet, cutting device disconnections and downtime.
-    Published author on the cloud-to-things continuum, active open-source
-    contributor, and developer of several tools that empower teams to work more
-    efficiently.
+    Embedded Linux and Rust engineer building the software behind hundreds of
+    thousands of connected HVAC devices at Airzone. Owns the operating system
+    of the company's next-generation NXP i.MX9 gateway, from secure boot to
+    over-the-air updates. Introduced Rust for the most critical device services
+    and set the build and CI standard used across the embedded team. Published
+    author on the cloud-to-things continuum and active open-source contributor.
 
 skills:
   - name: Embedded Linux
-    tags: [embedded]
     items:
-      - Yocto (poky, bitbake, openembedded)
-      - BSP (stm32, imx, esp32)
-      - Bootloaders (u-boot)
-      - Kernel modules (mlan/moal, murata, quectel)
-      - Userspace tools & daemons (systemd, busybox, wpa_supplicant, bluez,
-        ostree, ota updates, initramfs)
+      - Yocto (kas, bitbake, openembedded)
+      - Boards (NXP i.MX6, i.MX91, STM32MP1, ESP32-P4, ESP32-C3)
+      - Boot and kernel (u-boot, device tree, drivers)
+      - Security and updates (secure boot, OP-TEE, dm-crypt, dm-integrity, OSTree)
+      - System services (systemd, D-Bus, NetworkManager, BlueZ, wpa_supplicant)
   - name: Programming
     items:
-      - Rust (axum, tokio, smol, ffi, no_std, no_alloc, cargo)
-      - C (posix, pthreads, epoll, netlink, openssl, cmake)
-      - Python (pydantic, fastapi, tortoise, pytest)
-      - Protocols (homekit, mqtt, websockets, d-bus, rest, json, grpc)
-  - name: Tools
+      - Rust (tokio, no_std, FFI, proc-macros, serde, cargo)
+      - C (C11, POSIX, GLib, OpenSSL, CMake)
+      - Python (pytest, tooling)
+      - Protocols (MQTT, D-Bus, Bluetooth LE, Modbus, BACnet MS/TP, HomeKit)
+  - name: Quality
     items:
-      - Docker (compose, swarm, devcontainers)
-      - CI/CD (github, gitlab, pipelines)
-      - Message brokers (apache kafka, mqtt)
-      - Digital twins (eclipse ditto, opentwins)
-      - Grafana (cloud, k6, self-hosted)
+      - Testing (libFuzzer, sanitizers, Miri, clang-tidy, code coverage,
+        Renode, QEMU, k6)
+      - CI/CD (GitLab CI, GitHub Actions, semantic-release, SBOM)
+      - Containers (Docker, devcontainers)
+  - id: cloud-skills
+    name: Cloud
+    items:
       - Kubernetes (kubectl, helm, kustomize)
+      - Message brokers (Apache Kafka, MQTT)
+      - Digital twins (Eclipse Ditto, OpenTwins)
+      - Grafana (cloud, self-hosted)
 
 languages:
   - name: Spanish
@@ -77,24 +95,36 @@ languages:
     level: Beginner
 
 experience:
-  - title: R&D Cloud Software Engineer (platform team)
+  - title: Software Engineer, Embedded Platform (Research and Development)
     organization:
       name: Airzone (Altra corporation)
       url: https://www.airzonecontrol.com/
     location: Málaga, Spain (on-site)
     start: 2024-10
     highlights:
-      - Rewrote critical Wi-Fi connectivity modules in C/Rust, significantly
-        reducing the number of disconnections and downtime of Airzone's IoT
-        devices
-      - Worked on low-level Linux system programming in C/Rust for IMX and STM
-        based devices, including the development of user space software, device
-        trees, kernel modules and drivers using tools like Yocto, u-boot, and
-        manufacturer SDKs
-      - Developed several new tools for internal use, including Administration
-        tools for Airzone Cloud, IoT dashboards, Dev Containers for cross
-        compilation and more, empowering the team to work more efficiently,
-        gather better insights and improve the overall development process
+      - Built and own the Yocto-based operating system of a next-generation NXP
+        i.MX91-based IoT gateway, with secure boot, an encrypted root filesystem
+        and atomic A/B updates. Shrank the initramfs by 97% and the kernel image
+        by 56% to fit boards with small NAND flash
+      - Replaced two legacy updaters with a single Rust update service that adds
+        signed packages, automatic rollback and anti-downgrade protection,
+        giving hundreds of thousands of devices across two hardware generations
+        one unified update path, meeting CRA requirements
+      - Proposed and led the adoption of Rust for device software, now the
+        language of the update daemon, the early-boot init, networking and the
+        MQTT service
+      - Built the Rust networking library behind the core firmware
+        (Bluetooth LE provisioning, WPA3 Wi-Fi, NetworkManager), linked into C
+        through FFI and covered by hundreds of tests
+      - Designed the shared GitLab CI and CMake modules used by over a dozen
+        internal repositories, making key CI jobs up to 70% faster
+      - Built Grafana dashboards, OpenTelemetry metrics and command-line tools
+        to diagnose production bugs on the deployed fleet, and fixed a watchdog
+        crash loop, a glibc deadlock and NAND flash wear
+      - text: Unblocked Apple HomeKit certification by porting the accessory
+          stack to the new platform
+        tags: [embedded]
+      - Mentored new engineers from onboarding to shipping a firmware feature
   - title: Research technician
     organization: &ertis
       name: ERTIS Research Group - University of Málaga
@@ -103,30 +133,25 @@ experience:
     start: 2023-09
     end: 2024-10
     highlights:
-      - text: Conducted load testing on Airzone Cloud by utilizing K6 and
-          Grafana to evaluate the system's performance and reliability
-        tags: [cloud]
-      - text: Developed an embedded MQTT client in Rust for Airzone smart
-          thermostats
-        tags: [embedded]
-      - Wrote a paper about techniques that IoT companies can leverage to reduce
-        cloud cost
+      - id: load-testing
+        text: Load tested Airzone Cloud with k6 and Grafana to evaluate its
+          performance and reliability
+      - Wrote a paper on techniques IoT companies can use to reduce cloud costs
   - title: Research intern
     organization: *ertis
     location: Málaga, Spain (on-site)
     start: 2022-11
     end: 2023-09
     highlights:
-      - text: Resolved several issues within the OpenTwins framework that arose
-          from Eclipse Ditto digital twin platform
-        tags: [cloud]
-      - Developed a system for Distributed Deep Neural Network inference
-        leveraging Python functions that run TensorFlow models on Kubernetes and
-        communicate using Apache Kafka
-      - text: Supported the research work of my colleagues by managing several
-          Kubernetes instances, SQL and NoSQL databases, linux servers and CI/CD
-          pipelines
-        tags: [cloud]
+      - Built a distributed deep neural network inference system that runs
+        TensorFlow models as Python functions on Kubernetes, connected through
+        Apache Kafka
+      - id: opentwins
+        text: Fixed issues in the OpenTwins framework caused by the Eclipse Ditto
+          digital twin platform
+      - id: cluster-admin
+        text: Managed Kubernetes clusters, SQL and NoSQL databases, Linux
+          servers and CI/CD pipelines for the research group
 
 education:
   - degree: Master
@@ -145,6 +170,10 @@ education:
     grade: 6 subjects with honors. 8.38 average mark
 
 certifications:
+  - name: Embedded Linux networking
+    issuer: Bootlin
+    date: 2026-11
+    url: https://bootlin.com/doc/training/certificates/2026/networking/altair-bueno-calvente-3a0af6b4d69fe37d7a9eceb1d69e42ae11f29f62/
   - name: Yocto Project and OpenEmbedded System Development
     issuer: Bootlin
     date: 2025-09
@@ -156,40 +185,67 @@ certifications:
 
 projects:
   - name: encode
-    tags: [embedded]
     kind: Library
     url: https://github.com/Altair-Bueno/encode
     start: 2025-02
     keywords: [Rust, encoding, no_std, no_alloc, embedded]
-    summary: A simple framework for encoding binary data.
+    summary: A framework for encoding binary data, released at 1.0 on crates.io
     highlights:
-      - Provides a set of combinators and traits to make it easy to write UTF-8
-        and raw byte encoders
-      - no_std and no_alloc compatible with no unsafe code
-      - Includes CI/CD based on GitHub Actions
+      - Combinators and traits for writing UTF-8 and raw byte encoders
+      - no_std and no_alloc compatible, with no unsafe code
   - name: cjson-rs
     kind: Library
     url: https://github.com/Corporacion-Empresarial-Altra-R-D/cjsonrs
     start: 2024-12
     organization: Airzone Control - Altra corporation
     keywords: [Rust, C, FFI, cJSON, no_std, serde]
-    summary: High level, no_std bindings for cJSON, an ultralightweight JSON
-      parser in ANSI C.
+    summary: Safe no_std bindings for cJSON, an ultralightweight JSON parser in
+      ANSI C
     highlights:
-      - no_std and no_alloc compatible
       - Implements serde's Serialize and Deserialize traits
-      - Includes CI/CD based on GitHub Actions
+      - 99% line coverage
   - name: axum-template
-    tags: [cloud]
+    tags: [rust]
     kind: Library
     url: https://github.com/Altair-Bueno/axum-template
     start: 2022-08
-    keywords: [Rust, Axum, GitHub actions]
-    summary: Layers, extractors and template engine wrappers for axum based Web
-      MVC applications
+    keywords: [Rust, Axum, GitHub Actions]
+    summary: Layers, extractors and template engine wrappers for axum based web
+      applications
     highlights:
       - Fully documented API that follows semantic versioning
-      - Includes CI/CD based on GitHub Actions
+
+contributions:
+  - name: uptane/meta-updater
+    url: https://github.com/uptane/meta-updater
+    highlights:
+      - Added a UBIFS image type with a separate /boot for U-Boot, initramfs
+        builds across multiconfigs and an optional update client
+  - name: ostreedev/ostree
+    url: https://github.com/ostreedev/ostree
+    highlights:
+      - Fixed early boot failing on a leftover /sysroot.tmp
+  - name: tokio-rs/axum
+    tags: [rust]
+    url: https://github.com/tokio-rs/axum
+    highlights:
+      - Added the WithRejection extractor to axum-extra and an error handling
+        example
+  - name: winnow-rs/winnow
+    tags: [rust]
+    url: https://github.com/winnow-rs/winnow
+    highlights:
+      - Added the try_fold and verify_fold parser combinators
+  - name: taiki-e/cargo-llvm-cov
+    tags: [rust]
+    url: https://github.com/taiki-e/cargo-llvm-cov
+    highlights:
+      - Added support for ignoring vendored sources in coverage reports
+  - id: ditto
+    name: eclipse-ditto/ditto
+    url: https://github.com/eclipse-ditto/ditto
+    highlights:
+      - Fixed inter-cluster connectivity in the Helm chart
 
 publications:
   - id: bueno2024faas
@@ -198,9 +254,12 @@ publications:
       over the cloud-to-things continuum
     authors:
       - Bueno, Altair
-      - Rubio, Bartolome
-      - Martin, Cristian
-      - Diaz, Manuel
+      - Rubio, Bartolomé
+      - Martín, Cristian
+      - Díaz, Manuel
     year: 2024
     journal: "Software: Practice and Experience"
+    volume: 54
+    issue: 8
+    pages: 1297-1311
     doi: 10.1002/spe.3318
