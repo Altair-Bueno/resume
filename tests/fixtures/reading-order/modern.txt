@@ -1,38 +1,30 @@
 Ada Example
-Software Engineer
-Springfield, Exampleland / Nationality: Examplish / example.com / github.com/ada-example / ada@example.com /
-+34 600 00 00 00
-Fixture summary with an apostrophe’s worth of text.
-Skills
-Systems Rust (tokio, no_std), Alpha-only skill
+SoftwareEngineer
+Springfield,Exampleland / Nationality:Examplish / example.com / github.com/ada-example / ada@example.com /
++34 600000000
+Fixturesummary with an apostrophe’s worth oftext.
+Skills Systems Rust(tokio, no_std), Alpha-onlyskill
 Beta group Beta skill
-Languages English (Native speaker)
-Experience
-Position One / Oct 2024 – Present
-Org One / Remote
+Languages English (Nativespeaker)
+Experience PositionOne / Oct 2024 –Present
+OrgOne / Remote
 – Shared highlight
-– Alpha highlight
+– Alphahighlight
 – Beta highlight
-– Hidden in alpha
-Position Two / Jan 2020 – Jun 2022
-Org Two
-– Beta position highlight
-Education
-Master of Examples / Sep 2018 – Jul 2020
-Example University / 9.0 average mark
-Certifications
-Example Certificate / Mar 2021
+– Hiddeninalpha
+PositionTwo / Jan 2020– Jun 2022
+OrgTwo
+– Beta positionhighlight
+Education MasterofExamples / Sep2018– Jul2020
+Example University / 9.0averagemark
+Certifications Example Certificate / Mar 2021
 Example Issuer
-Open Source Projects
-example-project / github.com/ada-example/example-project
+Open SourceProjects example-project / github.com/ada-example/example-project
 Rust, Typst
 – Fixture project summary.
 – Project highlight
-Open Source Contributions
-upstream-project / github.com/upstream/upstream-project
-– Contribution highlight
+Open SourceContributions upstream-project / github.com/upstream/upstream-project
+– Contributionhighlight
 – Beta contribution
-Publications
-Example, A. (2024). An example article. Journal of Examples, 1(2), 3–4. https://doi.org/10.1000/
-example
-
+Publications Example, A. (2024). Anexamplearticle.Journal of Examples,1(2), 3–4. https://doi.org/10.1000/
+example

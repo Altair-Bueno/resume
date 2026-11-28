@@ -36,45 +36,45 @@
 )
 
 /// "City, Region, Country", without repeated parts.
-#let place(address) = (
+#let locality(address) = (
   (address.city, address.region, address.country).dedup().join(", ")
 )
 
 /// Every way to reach the person, in print order, as dictionaries with a
-/// `kind` (location, nationality, website, profile, email or phone), the
-/// `text` to print, an optional `url`, and the `network` for profiles.
+/// `kind` (location, nationality, website, profile, email or phone), a
+/// `label` naming it, its `value`, the `text` to print in a run of contacts
+/// (the value, labelled where it would be ambiguous), and an optional `url`.
 #let contacts(person) = {
-  let items = ((kind: "location", text: place(person.address), url: none),)
+  let item(kind, value, url: none, label: none) = (
+    kind: kind,
+    label: if label == none { t(kind) } else { label },
+    value: value,
+    text: if kind == "nationality" { [#t(kind): #value] } else { value },
+    url: url,
+  )
+  let items = (item("location", locality(person.address)),)
   if "nationality" in person {
-    items.push((
-      kind: "nationality",
-      text: [#t("nationality"): #person.nationality],
-      url: none,
-    ))
+    items.push(item("nationality", person.nationality))
   }
   if "website" in person {
-    items.push((
-      kind: "website",
-      text: display-url(person.website),
+    items.push(item(
+      "website",
+      display-url(person.website),
       url: person.website,
     ))
   }
   for profile in person.at("profiles", default: ()) {
-    items.push((
-      kind: "profile",
-      network: profile.network,
-      text: display-url(profile.url),
+    items.push(item(
+      "profile",
+      display-url(profile.url),
       url: profile.url,
+      label: profile.network,
     ))
   }
-  items.push((
-    kind: "email",
-    text: person.email,
-    url: "mailto:" + person.email,
-  ))
-  items.push((
-    kind: "phone",
-    text: person.phone,
+  items.push(item("email", person.email, url: "mailto:" + person.email))
+  items.push(item(
+    "phone",
+    person.phone,
     url: "tel:" + person.phone.replace(" ", ""),
   ))
   items
