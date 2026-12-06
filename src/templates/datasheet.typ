@@ -18,15 +18,15 @@
   block(
     width: 100%,
     fill: slate,
-    inset: (x: 10pt, top: 11pt, bottom: 10pt),
+    inset: (x: 10pt, top: 8pt, bottom: 7pt),
     below: 0pt,
     {
       set text(fill: white)
       grid(
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
-        text(font: semibold, size: 21pt, person.name),
-        text(weight: "light", size: 12pt, person.headline),
+        text(font: semibold, size: 18pt, person.name),
+        text(weight: "light", size: 11pt, person.headline),
       )
     },
   )
@@ -34,16 +34,16 @@
     width: 100%,
     fill: cell,
     stroke: (x: 0.5pt + rule, bottom: 0.5pt + rule),
-    inset: (x: 10pt, y: 6pt),
+    inset: (x: 10pt, y: 4pt),
     contact-grid(person, columns: 2, fill: slate),
   )
-  block(above: 1em, par(justify: true, person.summary))
+  block(above: 0.8em, par(justify: true, person.summary))
 }
 
 /// The section number in a solid badge, as datasheets number their
 /// sections, over a full-width rule.
 #let section(number, title, body) = {
-  block(above: 1.5em, below: 0.8em, sticky: true, {
+  block(above: 1.1em, below: 0.6em, sticky: true, {
     box(
       fill: slate,
       inset: (x: 0.45em),
@@ -52,7 +52,7 @@
     )
     h(0.6em)
     text(font: semibold, size: 11.5pt, fill: slate, title)
-    v(0.45em, weak: true)
+    v(0.4em, weak: true)
     line(length: 100%, stroke: 1pt + slate)
   })
   body
@@ -63,8 +63,8 @@
 #let bar(title, right) = block(
   width: 100%,
   fill: cell,
-  inset: (x: 5pt, y: 4pt),
-  below: 0.5em,
+  inset: (x: 5pt, y: 2.5pt),
+  below: 0.4em,
   sticky: true,
   grid(
     columns: (1fr, auto),
@@ -80,7 +80,7 @@
   table(
     columns: columns,
     stroke: 0.5pt + rule,
-    inset: (x: 5pt, y: 4pt),
+    inset: (x: 5pt, y: 2.5pt),
     fill: (x, _) => if labelled and x == 0 { cell },
     ..cells,
   ),
@@ -107,9 +107,9 @@
     )
   } else if key == "experience" {
     for position in entries {
-      block(above: 1em, breakable: true, {
+      block(above: 0.8em, breakable: true, {
         bar(position.title, period(position, lang))
-        block(below: 0.55em, sticky: true, text(
+        block(below: 0.4em, sticky: true, text(
           fill: slate,
           (
             link(position.organization.url, position.organization.name),
@@ -147,16 +147,21 @@
     )
   } else if key == "projects" {
     for project in entries {
-      block(above: 1em, breakable: true, {
-        bar(link(project.url, project.name), link(
-          project.url,
-          display-url(project.url),
-        ))
-        block(below: 0.55em, sticky: true, text(
-          fill: slate,
-          project.keywords.join(", "),
-        ))
-        list(..((project.summary,) + project.at("highlights", default: ())))
+      block(above: 0.8em, breakable: false, {
+        bar(
+          [#link(project.url, project.name)#h(0.8em)#text(
+              font: "IBM Plex Sans",
+              fill: slate,
+              project.keywords.join(", "),
+            )],
+          link(project.url, display-url(project.url)),
+        )
+        (
+          ((project.summary,) + project.at("highlights", default: ()))
+            .map(s => s.trim(".", at: end))
+            .join(". ")
+            + "."
+        )
       })
     }
   } else if key == "contributions" {
@@ -190,16 +195,16 @@
   }
   set page(
     paper: "a4",
-    margin: (x: 1.6cm, top: 1.4cm, bottom: 1.9cm),
+    margin: (x: 1.3cm, top: 1.2cm, bottom: 1.6cm),
     footer: footer,
   )
   set text(font: "IBM Plex Sans", size: 9pt, lang: data.locale)
-  set par(leading: 0.55em, spacing: 0.8em)
+  set par(leading: 0.5em, spacing: 0.7em)
   set list(
     marker: text(fill: slate, sym.square.filled.tiny),
     indent: 0.2em,
     body-indent: 0.6em,
-    spacing: 0.5em,
+    spacing: 0.4em,
   )
   show strong: set text(font: semibold, weight: "regular")
   show "'": sym.quote.r.single

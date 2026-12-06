@@ -22,12 +22,10 @@ Education
 Example University | Sep 2018 – Jul 2020
 Master of Examples, 9.0 average mark
 Certifications
-Example Certificate | Mar 2021
-Example Issuer
+Example Certificate, Example Issuer | Mar 2021
 Open Source Projects
 example-project Rust, Typst | github.com/ada-example/example-project
-• Fixture project summary.
-• Project highlight
+Fixture project summary. Project highlight.
 Open Source Contributions
 upstream-project | github.com/upstream/upstream-project
 • Contribution highlight

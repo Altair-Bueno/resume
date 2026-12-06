@@ -1,5 +1,6 @@
 Ada Example Software Engineer
-Fixture summary with an apostrophe’s worth of text. Springfield, Exampleland
+Fixture summary with an apostrophe’s worth of text.
+Springfield, Exampleland
 Examplish
 example.com
 github.com/ada-example
@@ -31,14 +32,12 @@ Sep 2018 – Jul 2020
 Certifications
 Example Certificate, Example Issuer Mar 2021
 Open Source Projects
-example-project. Fixture project summary.
-Rust, Typst
-github.com/ada-example/example-
-project
-– Project highlight
+example-project Rust, Typst
+Fixture project summary. Project highlight.
+github.com/ada-example/
+example-project
 Open Source Contributions
-upstream-project. Contribution highlight Beta contribution github.com/upstream/upstream-
-project
+upstream-project. Contribution highlight Beta contribution github.com/upstream/
+upstream-project
 Publications
-Example, A. (2024). An example article. Journal of Examples, 1(2), 3–4. https://doi.org/
-10.1000/example
+Example, A. (2024). An example article. Journal of Examples, 1(2), 3–4. https://doi.org/10.1000/example

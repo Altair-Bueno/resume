@@ -23,38 +23,40 @@
     ),
 )
 
-#let note(body) = text(fill: comment)[\/\/ #body]
+#let note(body) = text(font: "IBM Plex Mono", fill: comment)[\/\/~#body]
 
 #let header(person) = {
-  block(below: 0.5em, text(font: semibold, size: 19pt, person.name))
-  block(below: 1em, note(person.headline))
-  contact-grid(person, columns: 2, fill: key, gap: 0.5em)
-  block(above: 1.3em, person.summary)
+  block(below: 0.9em)[#text(font: semibold, size: 17pt, person.name) #h(
+      0.4em,
+    ) #note(person.headline)]
+  contact-grid(person, columns: 2, fill: key, gap: 0.5em, row-gutter: 0.45em)
+  block(above: 0.9em, person.summary)
 }
 
 #let section(title, body) = {
-  block(above: 1.6em, below: 0.8em, sticky: true, text(
+  block(above: 1em, below: 0.55em, sticky: true, text(
     font: semibold,
-    size: 11pt,
+    size: 10pt,
   )[#text(fill: keyword)[\#] #title])
   body
 }
 
-#let entry(title, right: none, sub: none, bullets: ()) = block(
-  above: 1em,
+#let entry(title, right: none, sub: none, body: none, bullets: ()) = block(
+  above: 0.75em,
   breakable: true,
   {
-    block(below: 0.5em, sticky: true, {
+    block(below: 0.45em, sticky: true, {
       grid(
         columns: (1fr, auto),
         column-gutter: 1.5em,
         strong(title), right,
       )
       if sub != none {
-        v(0.35em, weak: true)
+        v(0.3em, weak: true)
         sub
       }
     })
+    if body != none { body }
     if bullets.len() > 0 { list(..bullets) }
   },
 )
@@ -68,7 +70,7 @@
     grid(
       columns: (auto, 1fr),
       column-gutter: 1.2em,
-      row-gutter: 0.65em,
+      row-gutter: 0.5em,
       ..rows.map(((name, items)) => (text(fill: key, name), items)).flatten(),
     )
   } else if key-name == "languages" {
@@ -99,18 +101,19 @@
   } else if key-name == "certifications" {
     for c in entries {
       entry(
-        link(c.url, c.name),
+        [#link(c.url, c.name) #note(c.issuer)],
         right: text(fill: literal, c.date),
-        sub: text(fill: key, c.issuer),
       )
     }
   } else if key-name == "projects" {
     for project in entries {
+      let sentences = (
+        (project.summary,) + project.at("highlights", default: ())
+      ).map(s => if type(s) == str { s.trim(".", at: end) } else { s })
       entry(
         link(project.url, project.name),
         right: link(project.url, text(fill: key, display-url(project.url))),
-        sub: note(project.keywords.join(", ")),
-        bullets: (project.summary,) + project.at("highlights", default: ()),
+        body: [#sentences.join(". "). #note(project.keywords.join(", "))],
       )
     }
   } else if key-name == "contributions" {
@@ -132,14 +135,14 @@
 /// For startups and edge computing: IBM Plex Mono throughout, light syntax
 /// colours, `#` headings and dates written as Rust ranges.
 #let render(data) = {
-  set page(paper: "a4", margin: (x: 1.5cm, y: 1.4cm))
-  set text(font: "IBM Plex Mono", size: 8.4pt, fill: ink, lang: data.locale)
-  set par(leading: 0.62em, spacing: 0.8em)
+  set page(paper: "a4", margin: (x: 1.2cm, y: 1.2cm))
+  set text(font: "IBM Plex Mono", size: 8.5pt, fill: ink, lang: data.locale)
+  set par(leading: 0.45em, spacing: 0.6em)
   set list(
     marker: text(fill: comment, [-]),
     indent: 0pt,
     body-indent: 0.7em,
-    spacing: 0.55em,
+    spacing: 0.42em,
   )
   show strong: set text(font: semibold, weight: "regular")
   show "'": sym.quote.r.single
