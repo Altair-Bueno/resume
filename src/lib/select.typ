@@ -19,11 +19,15 @@
   let own = if key in value {
     let found = value.at(key)
     if type(found) == array { found } else { (found,) }
-  } else { () }
+  } else {
+    ()
+  }
   own + value.values().map(v => collect(v, key)).flatten()
 } else if type(value) == array {
   value.map(v => collect(v, key)).flatten()
-} else { () }
+} else {
+  ()
+}
 
 #let content-of(data) = sections.filter(s => s in data).map(s => data.at(s))
 

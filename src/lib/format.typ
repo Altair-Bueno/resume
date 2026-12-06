@@ -20,7 +20,9 @@
 #let period(entry, lang, separator: [ – ], pattern: "MMM yyyy") = {
   month(entry.start, lang, pattern: pattern)
   separator
-  if "end" in entry { month(entry.end, lang, pattern: pattern) } else {
+  if "end" in entry {
+    month(entry.end, lang, pattern: pattern)
+  } else {
     t("present")
   }
 }
@@ -148,7 +150,9 @@
 )
 
 /// A contact's value, linked when it has a URL.
-#let linked(contact) = if contact.url == none { contact.value } else {
+#let linked(contact) = if contact.url == none {
+  contact.value
+} else {
   link(contact.url, contact.value)
 }
 
@@ -166,7 +170,9 @@
       ),
     ),
     format: "svg",
-    alt: if contact.kind == "profile" { contact.label } else {
+    alt: if contact.kind == "profile" {
+      contact.label
+    } else {
       labels.at(contact.kind)
     },
     ..args,
