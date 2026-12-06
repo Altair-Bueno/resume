@@ -8,24 +8,24 @@
 
 #let accent = rgb("#0f6b6b")
 #let muted = luma(40%)
-#let margin = 4cm
+#let margin = 3.2cm
 #let gap = 1em
 #let separator = h(0.45em) + text(fill: accent, [/]) + h(0.45em)
 
 #let header(person) = {
   block(below: 0.35em, text(size: 22pt, weight: "bold", person.name))
-  block(below: 0.6em, text(size: 13pt, fill: accent, person.headline))
-  block(below: 0.9em, text(
+  block(below: 0.5em, text(size: 13pt, fill: accent, person.headline))
+  block(below: 0.7em, text(
     size: 9pt,
     fill: muted,
     contact-grid(person, fill: accent),
   ))
   line(length: 100%, stroke: 1.5pt + accent)
-  block(above: 0.9em, par(person.summary))
+  block(above: 0.7em, par(person.summary))
 }
 
 /// The title in a left margin column, the body to its right.
-#let section(title, body) = block(above: 1.4em, breakable: true, grid(
+#let section(title, body) = block(above: 1.2em, breakable: true, grid(
   columns: (margin, 1fr),
   column-gutter: gap,
   text(weight: "bold", fill: accent, title), body,
@@ -34,7 +34,7 @@
 /// Bold title and dates, then a line of details in the
 /// accent colour.
 #let entry(title, dates: none, details: (), bullets: ()) = block(
-  above: 0.9em,
+  above: 0.75em,
   breakable: true,
   {
     block(below: 0.45em, sticky: true, {
@@ -89,17 +89,24 @@
     section(t("certifications"), for certification in entries {
       entry(
         link(certification.url, certification.name),
-        dates: month(certification.date, lang),
-        details: (certification.issuer,),
+        dates: text(fill: accent, certification.issuer)
+          + separator
+          + month(certification.date, lang),
       )
     })
   } else if key == "projects" {
     section(t("projects"), for project in entries {
       entry(
         link(project.url, project.name),
-        dates: link(project.url, display-url(project.url)),
-        details: (project.keywords.join(", "),),
-        bullets: (project.summary,) + project.at("highlights", default: ()),
+        dates: link(project.url, display-url(project.url))
+          + separator
+          + text(fill: accent, project.keywords.join(", ")),
+      )
+      par(
+        ((project.summary,) + project.at("highlights", default: ()))
+          .map(x => x.trim(".", at: end))
+          .join(". ")
+          + ".",
       )
     })
   } else if key == "contributions" {

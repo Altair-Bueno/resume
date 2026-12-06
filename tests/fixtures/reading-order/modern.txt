@@ -6,26 +6,24 @@ github.com/ada-example example.social/@ada ada@example.com
 Fixturesummary with an apostrophe’s worth oftext.
 Skills Systems Rust(tokio, no_std), Alpha-onlyskill
 Beta group Beta skill
-Languages English (Nativespeaker)
-Experience PositionOne / Oct 2024 –Present
+Languages English (Native speaker)
+Experience PositionOne / Oct 2024 – Present
 OrgOne / Remote
 – Shared highlight
 – Alphahighlight
 – Beta highlight
-– Hiddeninalpha
-PositionTwo / Jan 2020– Jun 2022
+– Hidden in alpha
+PositionTwo / Jan2020 –Jun2022
 OrgTwo
-– Beta positionhighlight
-Education MasterofExamples / Sep2018– Jul2020
-Example University / 9.0averagemark
-Certifications Example Certificate / Mar 2021
-Example Issuer
-Open SourceProjects example-project / github.com/ada-example/example-project
-Rust, Typst
-– Fixture project summary.
-– Project highlight
-Open SourceContributions upstream-project / github.com/upstream/upstream-project
-– Contributionhighlight
+– Beta position highlight
+Education Masterof Examples / Sep 2018 –Jul2020
+Example University / 9.0 averagemark
+Certifications Example Certificate / ExampleIssuer / Mar 2021
+Open SourceProjects example-project / github.com/ada-example/example-project / Rust,Typst
+Fixture projectsummary. Project highlight.
+Open Source
+Contributions
+upstream-project / github.com/upstream/upstream-project
+– Contribution highlight
 – Beta contribution
-Publications Example, A. (2024). Anexamplearticle.Journal of Examples,1(2), 3–4. https://doi.org/10.1000/
-example
+Publications Example, A. (2024). Anexample article.Journalof Examples, 1(2), 3–4.https://doi.org/10.1000/example

@@ -27,8 +27,8 @@
 
 #let edge = 1.2cm
 #let side = 4.7cm
-#let gap = 1.3cm
-#let strip = edge + side + gap / 2
+#let gap = 1.1cm
+#let strip = edge + side + 0.65cm
 
 /// Sections printed in the sidebar; everything else goes in the main column.
 #let aside = ("skills", "languages")
@@ -43,8 +43,8 @@
 }
 
 #let main-section(title, body) = {
-  block(above: 1.5em, below: 0.75em, sticky: true, {
-    text(font: semibold, size: 12.5pt, title)
+  block(above: 1.15em, below: 0.6em, sticky: true, {
+    text(font: semibold, size: 12pt, title)
     v(0.3em, weak: true)
     line(length: 100%, stroke: 1.5pt + accent)
   })
@@ -59,7 +59,7 @@
   block(
     above: 0pt,
     below: 0pt,
-    inset: (left: 1em, bottom: if last { 0pt } else { 1em }),
+    inset: (left: 1em, bottom: if last { 0pt } else { 0.8em }),
     stroke: (left: 1pt + accent),
     breakable: true,
     {
@@ -77,7 +77,7 @@
   for line in lines.pos().filter(x => x != none) { linebreak() + line }
 })
 
-#let entry(title, right, details: (), bullets: (), above: 1em) = block(
+#let entry(title, right, details: (), bullets: (), above: 0.8em) = block(
   above: above,
   breakable: true,
   {
@@ -138,12 +138,18 @@
     )))
   } else if key == "projects" {
     for project in entries {
-      entry(
-        link(project.url, project.name),
-        link(project.url, display-url(project.url)),
-        details: (project.keywords.join(", "),),
-        bullets: (project.summary,) + project.at("highlights", default: ()),
-      )
+      block(above: 0.8em, breakable: false, {
+        (
+          link(project.url, strong(project.name)),
+          link(project.url, display-url(project.url)),
+          emph(project.keywords.join(", ")),
+        ).join(h(0.5em) + sym.dot.c + h(0.5em))
+        linebreak()
+        ((project.summary,) + project.at("highlights", default: ()))
+          .map(s => s.trim(".", at: end))
+          .join(". ")
+        [.]
+      })
     }
   } else if key == "contributions" {
     for contribution in entries {
@@ -166,7 +172,7 @@
 #let render(data) = {
   set page(
     paper: "a4",
-    margin: (left: edge, right: 1.4cm, y: 1.4cm),
+    margin: (left: edge, right: 1.2cm, y: 1.2cm),
     background: place(left + top, {
       rect(width: strip, height: 100%, fill: palette.strip)
       place(left + top, dx: strip, rect(
@@ -187,7 +193,7 @@
     marker: text(fill: accent, sym.bullet),
     indent: 0pt,
     body-indent: 0.55em,
-    spacing: 0.5em,
+    spacing: 0.42em,
   )
   show strong: set text(font: semibold, weight: "regular")
   show "'": sym.quote.r.single

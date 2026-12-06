@@ -13,9 +13,9 @@
 #let gap = 0.8em
 
 /// A row with a muted label in the gutter, flush right, and the body.
-#let row(label, body, above: 0.65em) = block(
+#let row(label, body, above: 0.55em) = block(
   above: above,
-  below: 0.65em,
+  below: 0.55em,
   breakable: true,
   grid(
     columns: (gutter, 1fr),
@@ -25,8 +25,8 @@
 )
 
 #let header(person) = {
-  block(below: 0.4em, text(size: 24pt, fill: accent, person.name))
-  block(below: 0.9em, text(size: 13pt, fill: muted, emph(person.headline)))
+  block(below: 0.4em, text(size: 22pt, fill: accent, person.name))
+  block(below: 0.7em, text(size: 12pt, fill: muted, emph(person.headline)))
   row(
     [],
     text(
@@ -35,11 +35,11 @@
     ),
     above: 0.35em,
   )
-  row([], par(justify: true, person.summary), above: 1em)
+  row([], par(justify: true, person.summary), above: 0.8em)
 }
 
 #let section(title, body) = {
-  block(above: 1.3em, below: 0.7em, sticky: true, grid(
+  block(above: 1.1em, below: 0.6em, sticky: true, grid(
     columns: (gutter, 1fr),
     column-gutter: gap,
     align: horizon,
@@ -49,13 +49,14 @@
   body
 }
 
-#let entry(dates, title, details: (), bullets: ()) = row(dates, {
-  block(below: 0.45em, sticky: true, {
+#let entry(dates, title, details: (), bullets: (), body: none) = row(dates, {
+  block(below: 0.4em, sticky: true, {
     title
     let details = details.filter(x => x != none)
     if details.len() > 0 { [, ] + emph(details.join(", ")) }
   })
   if bullets.len() > 0 { list(..bullets) }
+  body
 })
 
 #let render-section(key, entries, data) = {
@@ -110,7 +111,12 @@
           link(project.url, display-url(project.url)),
           project.keywords.join(", "),
         ),
-        bullets: (project.summary,) + project.at("highlights", default: ()),
+        body: (
+          ((project.summary,) + project.at("highlights", default: ()))
+            .map(item => item.trim(".", at: end))
+            .join(". ")
+            + "."
+        ),
       )
     })
   } else if key == "contributions" {
@@ -130,13 +136,13 @@
 /// A European CV in the moderncv tradition: Libertinus Serif, dates and
 /// labels in a left gutter, a burgundy accent.
 #let render(data) = {
-  set page(paper: "a4", margin: (x: 1.6cm, y: 1.4cm))
-  set text(font: "Libertinus Serif", size: 10.5pt, lang: data.locale)
+  set page(paper: "a4", margin: (x: 1.5cm, y: 1.4cm))
+  set text(font: "Libertinus Serif", size: 9.5pt, lang: data.locale)
   set par(leading: 0.5em, spacing: 0.75em)
   set list(
     marker: text(fill: accent, sym.bullet),
     indent: 0.1em,
-    spacing: 0.5em,
+    spacing: 0.45em,
   )
   show "'": sym.quote.r.single
 

@@ -114,9 +114,15 @@
         (
           link(project.url, strong(project.name)),
           link(project.url, text(fill: muted, display-url(project.url))),
-        ).join(separator),
-        details: (project.keywords.join(", "),),
-        bullets: (project.summary,) + project.at("highlights", default: ()),
+          text(size: 9pt, fill: muted, project.keywords.join(", ")),
+        ).join(separator)
+          + linebreak()
+          + (
+            (project.summary,) + project.at("highlights", default: ())
+          )
+            .map(s => s.trim(".", at: end))
+            .join(". ")
+          + ".",
       )
     })
   } else if key == "contributions" {

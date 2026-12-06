@@ -33,10 +33,8 @@ Certifications
 Example Certificate Mar 2021
 Example Issuer
 Open Source Projects
-example-project github.com/ada-example/example-project
-Rust, Typst
-• Fixture project summary.
-• Project highlight
+example-project · github.com/ada-example/example-project · Rust, Typst
+Fixture project summary. Project highlight.
 Open Source Contributions
 upstream-project github.com/upstream/upstream-project
 • Contribution highlight

@@ -11,7 +11,7 @@
 
 #let header(person) = {
   align(center, {
-    block(below: 0.55em, text(size: 24pt, smallcaps(person.name)))
+    block(below: 0.55em, text(size: 22pt, smallcaps(person.name)))
     block(below: 0.55em, text(size: 11pt, person.headline))
     set text(size: 9pt)
     contact-grid(person, gap: 0.25em, align: left)
@@ -20,7 +20,7 @@
 }
 
 #let section(title, body) = {
-  block(above: 1em, below: 0.55em, sticky: true, {
+  block(above: 0.85em, below: 0.5em, sticky: true, {
     text(size: 12pt, smallcaps(title))
     v(0.15em, weak: true)
     line(length: 100%, stroke: rule)
@@ -31,8 +31,15 @@
 /// The bold title and the dates, then the italic place and location. All
 /// flush left: poppler gathers flush right text into a column of its own and
 /// prints it after the entries.
-#let entry(title, right: none, subtitle: none, location: none, bullets: ()) = {
-  block(above: 0.7em, below: 0.7em, breakable: true, {
+#let entry(
+  title,
+  right: none,
+  subtitle: none,
+  location: none,
+  bullets: (),
+  body: none,
+) = {
+  block(above: 0.6em, below: 0.6em, breakable: true, {
     block(below: 0.4em, sticky: true, {
       title
       if right != none { h(0.45em) + [|] + h(0.45em) + right }
@@ -40,6 +47,7 @@
       if below.len() > 0 { linebreak() + emph(below.join(", ")) }
     })
     if bullets.len() > 0 { list(..bullets) }
+    if body != none { par(body) }
   })
 }
 
@@ -80,9 +88,8 @@
   } else if key == "certifications" {
     section(t("certifications"), for certification in entries {
       entry(
-        strong(link(certification.url, certification.name)),
+        [#strong(link(certification.url, certification.name)), #emph(certification.issuer)],
         right: month(certification.date, lang),
-        subtitle: certification.issuer,
       )
     })
   } else if key == "projects" {
@@ -92,7 +99,10 @@
             project.keywords.join(", "),
           )],
         right: link(project.url, display-url(project.url)),
-        bullets: (project.summary,) + project.at("highlights", default: ()),
+        body: ((project.summary,) + project.at("highlights", default: ()))
+          .map(item => item.trim(".", at: end))
+          .join(". ")
+          + ".",
       )
     })
   } else if key == "contributions" {
@@ -112,7 +122,7 @@
 /// caps headings over full-width rules.
 #let render(data) = {
   set page(paper: "a4", margin: (x: 1.4cm, y: 1.2cm))
-  set text(font: "New Computer Modern", size: 10pt, lang: data.locale)
+  set text(font: "New Computer Modern", size: 9.5pt, lang: data.locale)
   set par(leading: 0.48em, spacing: 0.7em)
   set list(indent: 0.6em, spacing: 0.42em, marker: [•])
   show link: set text(fill: black)
