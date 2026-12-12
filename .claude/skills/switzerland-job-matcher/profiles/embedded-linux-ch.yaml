@@ -1,0 +1,247 @@
+country: ch
+
+eures:
+  queries:
+    - { keyword: embedded, where: EVERYWHERE }
+    - { keyword: firmware, where: EVERYWHERE }
+    - { keyword: Yocto, where: EVERYWHERE }
+    - { keyword: embedded Linux, where: EVERYWHERE }
+    - { keyword: Linux kernel, where: EVERYWHERE }
+    - { keyword: IoT, where: EVERYWHERE }
+    - { keyword: Mikrocontroller, where: EVERYWHERE }
+    - { keyword: eingebettete, where: EVERYWHERE }
+    - { keyword: embarqué, where: EVERYWHERE }
+    - { keyword: Rust, where: DESCRIPTION }
+    - { keyword: BSP, where: DESCRIPTION }
+    - { keyword: software engineer, where: TITLE }
+    - { keyword: software developer, where: TITLE }
+    - { keyword: Softwareentwickler, where: TITLE }
+    - { keyword: Software Ingenieur, where: TITLE }
+
+more_jobs:
+  slug_pattern: "embedded|firmware|yocto|linux|rust|kernel|bsp|rtos|mikrocontroller|microcontroller|eingebettet|embarque|hardwarenah|iot"
+
+ingredients:
+  - { label: Yocto, points: 10, kind: core, pattern: '\byocto\b|openembedded|bitbake' }
+  - {
+      label: Embedded Linux,
+      points: 10,
+      kind: core,
+      pattern: "embedded[- ]linux|linux[- ]embedded|eingebettete[sn]? linux",
+    }
+  - { label: Rust, points: 9, kind: core, pattern: '\brust\b' }
+  - {
+      label: Bootloader / BSP,
+      points: 8,
+      kind: strong,
+      pattern: 'u-?boot|bootloader|(?-i:\bBSP\b)(?!\.)|board support|device[- ]tree',
+    }
+  - {
+      label: Kernel / drivers,
+      points: 8,
+      kind: strong,
+      pattern: 'linux[- ]kernel|kernel[- ](?:module|driver|development|entwicklung)|device drivers?|gerätetreiber|treiberentwicklung|\btreiber\b|pilotes?\b',
+    }
+  - {
+      label: Secure boot,
+      points: 7,
+      kind: strong,
+      pattern: 'secure[- ]boot|trusted boot|\btpm\b|\boptee\b|op-tee|trustzone',
+    }
+  - {
+      label: OTA updates,
+      points: 7,
+      kind: strong,
+      pattern: '\bota\b|over[- ]the[- ]air|\bostree\b|\bswupdate\b|\brauc\b|\bmender\b',
+    }
+  - { label: Embedded, points: 6, kind: supporting, pattern: "embedded|eingebettet|embarqu[ée]" }
+  - { label: Firmware, points: 6, kind: supporting, pattern: "firmware" }
+  - {
+      label: C,
+      points: 5,
+      kind: supporting,
+      pattern: '(?-i:(?<![\w#+/.-])C(?![\w#+.-]))|ansi[- ]c\b|\bc99\b|\bc11\b',
+    }
+  - { label: systemd / D-Bus, points: 5, kind: supporting, pattern: '\bsystemd\b|\bd-?bus\b' }
+  - {
+      label: CRA / IEC 62443,
+      points: 6,
+      kind: supporting,
+      pattern: '(?-i:\bCRA\b)|cyber resilience act|62443|ETSI EN 303 645',
+    }
+  - {
+      label: RTOS / real-time,
+      points: 5,
+      kind: supporting,
+      pattern: '\brtos\b|freertos|zephyr|real[- ]time|echtzeit|temps r[ée]el',
+    }
+  - {
+      label: Microcontrollers,
+      points: 5,
+      kind: supporting,
+      pattern: 'mikrocontroller|microcontroller|\bmcus?\b|bare[- ]metal|\bstm32\b|\besp32\b|\bnrf5\d|cortex-m',
+    }
+  - {
+      label: Low-level,
+      points: 5,
+      kind: supporting,
+      pattern: "hardwarenah|low[- ]level|bas niveau|proche du mat[ée]riel",
+    }
+  - { label: C++, points: 4, kind: nice, pattern: 'c\+\+' }
+  - { label: Linux, points: 3, kind: nice, pattern: '\blinux\b' }
+  - {
+      label: IoT protocols,
+      points: 3,
+      kind: nice,
+      pattern: '\bmqtt\b|\bcoap\b|\bble\b|bluetooth|\bzigbee\b|\bthread\b|\bmatter\b|\blorawan\b|\bmodbus\b|\bbacnet\b',
+    }
+  - { label: IoT, points: 3, kind: nice, pattern: '\biot\b|internet of things' }
+  - { label: Security, points: 1, kind: nice, pattern: "security|sicherheit|sécurité" }
+  - {
+      label: CI/CD,
+      points: 2,
+      kind: nice,
+      pattern: "ci/cd|continuous integration|gitlab[- ]ci|github actions|jenkins",
+    }
+  - { label: CMake, points: 2, kind: nice, pattern: '\bcmake\b' }
+  - {
+      label: Testing,
+      points: 2,
+      kind: nice,
+      pattern: 'unit[- ]test|testautomati|test automation|fuzzing|\bgtest\b|googletest',
+    }
+  - { label: Python, points: 2, kind: nice, pattern: '\bpython\b' }
+  - { label: Docker, points: 1, kind: nice, pattern: '\bdocker\b|container' }
+  - { label: Cloud, points: 1, kind: nice, pattern: '\baws\b|\bazure\b|\bgcp\b|kubernetes' }
+  - {
+      label: Web / enterprise,
+      points: -4,
+      kind: penalty,
+      pattern: '\bjava\b(?!script)|\bsap\b|\babap\b|salesforce|frontend|front-end|\breact\b|angular|\.net\b|\bphp\b',
+    }
+  - {
+      label: FPGA / PCB,
+      points: -3,
+      kind: penalty,
+      pattern: '\bfpga\b|\bvhdl\b|verilog|\bpcb\b|leiterplatte|schaltungsentwicklung|altium',
+    }
+  - {
+      label: PLC,
+      points: -4,
+      kind: penalty,
+      pattern: '\bplc\b|\bsps\b|siemens tia|step ?7|codesys|automatisierungstechnik',
+    }
+  - {
+      label: Internship,
+      points: -8,
+      kind: penalty,
+      pattern: 'praktik|internship|\bintern\b|stagiaire|\bstage\b|werkstudent|lehrstelle|apprenti',
+    }
+  - {
+      label: Trades,
+      points: -6,
+      kind: penalty,
+      pattern: "elektroinstallateur|monteur|mechaniker|techniker hf|servicetechniker|polymechaniker|automatiker",
+    }
+  - {
+      label: Not engineering,
+      points: -5,
+      kind: penalty,
+      pattern: 'sales|verkauf|vertrieb|key account|teamleiter|team lead|head of|\bphd\b|doktorand|professor',
+    }
+
+languages:
+  working: English
+  factors:
+    German: { required: 0, wanted: 1, bonus: 1 }
+    French: { required: 0, wanted: 0.3, bonus: 0.9 }
+    Italian: { required: 0, wanted: 0.3, bonus: 0.9 }
+  ad_written_in_without_working:
+    German: 0.85
+    French: 0.3
+    Italian: 0.3
+
+regions:
+  factors:
+    German-speaking: 1
+    Bilingual FR/DE: 0.75
+    Mixed: 0.8
+    French-speaking: 0.5
+    Italian-speaking: 0.5
+    Graubünden (DE/IT/RM): 0.9
+    Not stated: 1
+  nuts:
+    CH011: [Vaud, French-speaking]
+    CH012: [Valais, Bilingual FR/DE]
+    CH013: [Geneva, French-speaking]
+    CH021: [Bern, German-speaking]
+    CH022: [Fribourg, Bilingual FR/DE]
+    CH023: [Solothurn, German-speaking]
+    CH024: [Neuchâtel, French-speaking]
+    CH025: [Jura, French-speaking]
+    CH031: [Basel-Stadt, German-speaking]
+    CH032: [Basel-Landschaft, German-speaking]
+    CH033: [Aargau, German-speaking]
+    CH040: [Zürich, German-speaking]
+    CH051: [Glarus, German-speaking]
+    CH052: [Schaffhausen, German-speaking]
+    CH053: [Appenzell Ausserrhoden, German-speaking]
+    CH054: [Appenzell Innerrhoden, German-speaking]
+    CH055: [St. Gallen, German-speaking]
+    CH056: [Graubünden, Graubünden (DE/IT/RM)]
+    CH057: [Thurgau, German-speaking]
+    CH061: [Lucerne, German-speaking]
+    CH062: [Uri, German-speaking]
+    CH063: [Schwyz, German-speaking]
+    CH064: [Obwalden, German-speaking]
+    CH065: [Nidwalden, German-speaking]
+    CH066: [Zug, German-speaking]
+    CH070: [Ticino, Italian-speaking]
+    CH01: [Lake Geneva region, French-speaking]
+    CH02: [Espace Mittelland, Mixed]
+    CH03: [Northwestern Switzerland, German-speaking]
+    CH04: [Zürich, German-speaking]
+    CH05: [Eastern Switzerland, German-speaking]
+    CH06: [Central Switzerland, German-speaking]
+    CH07: [Ticino, Italian-speaking]
+    CH: [Switzerland, Not stated]
+  postal_codes:
+    - { from: 1700, to: 1799, area: Fribourg, region: Bilingual FR/DE }
+    - { from: 2500, to: 2599, area: Biel/Bienne, region: Bilingual FR/DE }
+    - { from: 1000, to: 2999, area: "", region: French-speaking }
+    - { from: 6500, to: 6999, area: Ticino, region: Italian-speaking }
+    - { from: 7000, to: 7999, area: Graubünden, region: Graubünden (DE/IT/RM) }
+    - { from: 3000, to: 9999, area: "", region: German-speaking }
+  towns:
+    Zürich: [Zürich, German-speaking]
+    Zurich: [Zürich, German-speaking]
+    Winterthur: [Zürich, German-speaking]
+    Greifensee: [Zürich, German-speaking]
+    Dübendorf: [Zürich, German-speaking]
+    Baden: [Aargau, German-speaking]
+    Aarau: [Aargau, German-speaking]
+    Basel: [Basel-Stadt, German-speaking]
+    Bern: [Bern, German-speaking]
+    Luzern: [Lucerne, German-speaking]
+    Lucerne: [Lucerne, German-speaking]
+    Zug: [Zug, German-speaking]
+    Cham: [Zug, German-speaking]
+    Baar: [Zug, German-speaking]
+    St. Gallen: [St. Gallen, German-speaking]
+    Schaffhausen: [Schaffhausen, German-speaking]
+    Chur: [Graubünden, Graubünden (DE/IT/RM)]
+    Biel: [Bern, Bilingual FR/DE]
+    Bienne: [Bern, Bilingual FR/DE]
+    Fribourg: [Fribourg, Bilingual FR/DE]
+    Freiburg: [Fribourg, Bilingual FR/DE]
+    Lausanne: [Vaud, French-speaking]
+    Rolle: [Vaud, French-speaking]
+    Nyon: [Vaud, French-speaking]
+    Yverdon-les-Bains: [Vaud, French-speaking]
+    Genève: [Geneva, French-speaking]
+    Geneva: [Geneva, French-speaking]
+    Neuchâtel: [Neuchâtel, French-speaking]
+    Sion: [Valais, Bilingual FR/DE]
+    Lugano: [Ticino, Italian-speaking]
+    Mendrisio: [Ticino, Italian-speaking]
+    Bellinzona: [Ticino, Italian-speaking]

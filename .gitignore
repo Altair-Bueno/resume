@@ -5,3 +5,4 @@ tests/**/out/
 .idea
 *.log
 **.local
+**/__pycache__/
