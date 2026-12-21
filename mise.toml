@@ -3,7 +3,7 @@ min_version = "2026.11.14"
 [tools]
 typst = "0.15.1"
 "github:typst-community/tytanic" = "0.4.1"
-jsonschema = "17.3.3"
+jsonschema = "17.3.4"
 "conda:poppler" = "26.11.0"
 typstyle = "0.15.4"
 "aqua:oxc-project/oxc/oxfmt" = "0.80.0"
