@@ -38,9 +38,9 @@ person:
     Embedded Linux and Rust engineer building software for hundreds of
     thousands of connected HVAC devices at Airzone. Owns the operating system
     of its next-generation NXP i.MX9 gateway, from secure boot to over-the-air
-    updates. Introduced Rust for critical services and set the build and
-    CI standard of the embedded team. Published researcher and open-source
-    contributor.
+    updates. Introduced Rust for critical services and set the embedded
+    build and CI standard. Published researcher and
+    contributor to axum, OSTree and winnow.
 
 skills:
   - name: Embedded Linux
@@ -80,9 +80,9 @@ languages:
   - name: Spanish
     level: Native speaker
   - name: English
-    level: Fluent
+    level: B2
   - name: German
-    level: Beginner
+    level: A1
 
 experience:
   - title: Software Engineer, Embedded Platform (Research and Development)
@@ -97,10 +97,10 @@ experience:
           encrypted root filesystem and atomic A/B updates. Shrank the initramfs
           by 97% and the kernel by 56% to fit small NAND flash
         tags: [embedded]
-      - text: Replaced two legacy updaters with a single Rust update service
+      - text: Replaced two legacy updaters with one Rust service
           with signed packages, automatic rollback and anti-downgrade
           protection, giving hundreds of thousands of devices on two hardware
-          generations one update path that meets the CRA
+          generations one update path that meets the Cyber Resilience Act
         tags: [embedded, rust]
       - text: Proposed and led Rust adoption for device software, now used
           for the update daemon, early-boot init, networking and MQTT
@@ -142,7 +142,8 @@ experience:
     end: 2023-09
     highlights:
       - text: Built a distributed deep neural network inference system running
-          TensorFlow models as functions on Kubernetes and Kafka
+          TensorFlow models as functions on Kubernetes and Kafka, with 55%
+          better performance under load than Kafka-ML
         tags: [cloud]
       - id: opentwins
         text: Fixed issues in the OpenTwins framework caused by the Eclipse Ditto
